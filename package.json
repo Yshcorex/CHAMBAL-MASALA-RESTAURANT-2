@@ -1,0 +1,9 @@
+{
+  "name": "chambal-masala-restaurant",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Chambal Masala Restaurant storefront and Netlify Owner Admin Panel",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

@@ -1,0 +1,1542 @@
+[
+  [
+    "5 Poori Prasad Pack",
+    "Donation Packs",
+    110,
+    "Five pooris with potato sabzi, sweet and papad.",
+    "🥘"
+  ],
+  [
+    "Kadhi Chawal Pack",
+    "Donation Packs",
+    95,
+    "Kadhi, rice and papad.",
+    "🍚"
+  ],
+  [
+    "Rajma Chawal Pack",
+    "Donation Packs",
+    110,
+    "Rajma, rice and salad.",
+    "🍛"
+  ],
+  [
+    "Chole Chawal Pack",
+    "Donation Packs",
+    90,
+    "Chole, rice and papad.",
+    "🫘"
+  ],
+  [
+    "Khichdi Prasadi Pack",
+    "Donation Packs",
+    80,
+    "Moong dal khichdi with papad and pickle.",
+    "🍲"
+  ],
+  [
+    "Veg Thali Pack",
+    "Donation Packs",
+    110,
+    "Sabzi, dal, rice, two rotis and salad.",
+    "🍱"
+  ],
+  [
+    "Halwa-Puri Prasadi",
+    "Donation Packs",
+    90,
+    "Halwa with five pooris.",
+    "🥣"
+  ],
+  [
+    "Upvas Vrat Pack",
+    "Donation Packs",
+    170,
+    "Sabudana khichdi / aloo / fruit option.",
+    "🥔"
+  ],
+  [
+    "Orange Juice",
+    "Juices",
+    160,
+    "Fresh orange juice.",
+    "🍊"
+  ],
+  [
+    "Sweet Lime Juice",
+    "Juices",
+    130,
+    "Refreshing mosambi juice.",
+    "🍋"
+  ],
+  [
+    "Pineapple Juice",
+    "Juices",
+    175,
+    "Pineapple juice.",
+    "🍍"
+  ],
+  [
+    "Watermelon Juice",
+    "Juices",
+    155,
+    "Watermelon juice.",
+    "🍉"
+  ],
+  [
+    "Mango Juice",
+    "Juices",
+    145,
+    "Mango juice.",
+    "🥭"
+  ],
+  [
+    "Apple Juice",
+    "Juices",
+    150,
+    "Apple juice.",
+    "🍎"
+  ],
+  [
+    "Pomegranate Juice",
+    "Juices",
+    170,
+    "Pomegranate juice.",
+    "🍷"
+  ],
+  [
+    "Grape Juice",
+    "Juices",
+    165,
+    "Grape juice.",
+    "🍇"
+  ],
+  [
+    "Lemon Juice",
+    "Juices",
+    70,
+    "Lemon juice.",
+    "🍋"
+  ],
+  [
+    "Mixed Fruit Juice",
+    "Juices",
+    190,
+    "Mixed fruit juice.",
+    "🍹"
+  ],
+  [
+    "Hot Coffee",
+    "Hot Coffee",
+    70,
+    "Freshly brewed hot coffee.",
+    "☕"
+  ],
+  [
+    "Cappuccino",
+    "Hot Coffee",
+    110,
+    "Foamy cappuccino.",
+    "☕"
+  ],
+  [
+    "Espresso",
+    "Hot Coffee",
+    null,
+    "Price to be confirmed by restaurant.",
+    "☕"
+  ],
+  [
+    "Cold Coffee",
+    "Cold Coffee",
+    155,
+    "Chilled coffee.",
+    "🥤"
+  ],
+  [
+    "Cold Coffee with Ice Cream",
+    "Cold Coffee",
+    260,
+    "Cold coffee topped with ice cream.",
+    "🍨"
+  ],
+  [
+    "Chocolate Cold Coffee",
+    "Cold Coffee",
+    160,
+    "Chocolate cold coffee.",
+    "🍫"
+  ],
+  [
+    "Mineral Water 500 ml",
+    "Beverages",
+    10,
+    "Packaged drinking water.",
+    "💧"
+  ],
+  [
+    "Mineral Water 1 Litre",
+    "Beverages",
+    15,
+    "Packaged drinking water.",
+    "💧"
+  ],
+  [
+    "Soda Water",
+    "Beverages",
+    40,
+    "Soda water.",
+    "🫧"
+  ],
+  [
+    "Fresh Lime Soda",
+    "Beverages",
+    35,
+    "Fresh lime soda.",
+    "🍋"
+  ],
+  [
+    "Sweet Lassi",
+    "Beverages",
+    90,
+    "Sweet lassi.",
+    "🥛"
+  ],
+  [
+    "Salted Lassi",
+    "Beverages",
+    40,
+    "Salted lassi.",
+    "🥛"
+  ],
+  [
+    "Buttermilk (Chaas)",
+    "Beverages",
+    40,
+    "Refreshing chaas.",
+    "🥛"
+  ],
+  [
+    "Jaljeera",
+    "Beverages",
+    20,
+    "Jaljeera.",
+    "🌿"
+  ],
+  [
+    "Cold Drink",
+    "Beverages",
+    40,
+    "Cold drink.",
+    "🥤"
+  ],
+  [
+    "Packaged Drinking Water",
+    "Beverages",
+    15,
+    "Packaged drinking water.",
+    "💧"
+  ],
+  [
+    "Chocolate Cake",
+    "Eggless Cakes",
+    490,
+    "Eggless cake.",
+    "🍰"
+  ],
+  [
+    "Black Forest Cake",
+    "Eggless Cakes",
+    750,
+    "Eggless cake.",
+    "🍰"
+  ],
+  [
+    "White Forest Cake",
+    "Eggless Cakes",
+    590,
+    "Eggless cake.",
+    "🍰"
+  ],
+  [
+    "Pineapple Cake",
+    "Eggless Cakes",
+    null,
+    "Price to be confirmed by restaurant.",
+    "🍰"
+  ],
+  [
+    "Butterscotch Cake",
+    "Eggless Cakes",
+    550,
+    "Eggless cake.",
+    "🍰"
+  ],
+  [
+    "Fresh Fruit Cake",
+    "Fruit Cakes",
+    690,
+    "Fresh fruit cake.",
+    "🍓"
+  ],
+  [
+    "Mix Fruit Cake",
+    "Fruit Cakes",
+    950,
+    "Mixed fruit cake.",
+    "🍰"
+  ],
+  [
+    "Pineapple Fruit Cake",
+    "Fruit Cakes",
+    790,
+    "Pineapple fruit cake.",
+    "🍍"
+  ],
+  [
+    "Mango Fruit Cake",
+    "Fruit Cakes",
+    800,
+    "Mango fruit cake.",
+    "🥭"
+  ],
+  [
+    "Strawberry Fruit Cake",
+    "Fruit Cakes",
+    750,
+    "Strawberry fruit cake.",
+    "🍓"
+  ],
+  [
+    "Mini Thali",
+    "Thalis",
+    150,
+    "Seasonal or mixed vegetables, dal fry, plain rice, tava roti, sweet, salad, achar and tissue.",
+    "🍱"
+  ],
+  [
+    "Veg Deluxe Thali",
+    "Thalis",
+    210,
+    "Chhole masala, paneer masala, jeera rice, yellow dal fry, butter tava roti, boondi raita, sweet, salad and achar.",
+    "🍱"
+  ],
+  [
+    "Special Jain Thali",
+    "Thalis",
+    230,
+    "Seasonal vegetables, chana masala, paneer subji, yellow dal fry, jeera rice, pure-ghee tava roti, sweet, salad and achar.",
+    "🍱"
+  ],
+  [
+    "Veg Maharaja Thali",
+    "Thalis",
+    250,
+    "Paneer kadhai, mixed vegetables, chana masala, dal makhani, yellow dal fry, pulao, pure-ghee roti, sweet, salad and achar.",
+    "🍱"
+  ],
+  [
+    "Yatri Thali",
+    "Thalis",
+    130,
+    "Two seasonal sabzis, three tava rotis, dal, rice and salad.",
+    "🍱"
+  ],
+  [
+    "Chambal Masala Restaurant 2 Thali",
+    "Thalis",
+    370,
+    "Malai kofta, mushroom masala, mixed vegetables, dal makhani, jeera rice, pulao, pure-ghee tava rotis, sweet, papad, salad and achar.",
+    "🍱"
+  ],
+  [
+    "Maharaja Punjabi Thali",
+    "Thalis",
+    290,
+    "Paneer tikka masala, chhole, mixed vegetables, dal tadka, two plain parathas, jeera rice, sweet, boondi raita, papad and salad.",
+    "🍱"
+  ],
+  [
+    "Maharashtrian Thali",
+    "Thalis",
+    270,
+    "Baingan masala, lasuni methi, sev bhaji, two jawari rotis, four pure-ghee tava rotis, masala rice, sweet, papad, salad and thecha.",
+    "🍱"
+  ],
+  [
+    "Puri Thali",
+    "Thalis",
+    180,
+    "Chhole, aloo mutter, five puris, sweet, boondi raita, papad, salad, achar and tissue.",
+    "🍱"
+  ],
+  [
+    "Poha",
+    "Snacks",
+    65,
+    "Poha (200 g). Available in the morning.",
+    "🥣"
+  ],
+  [
+    "Special Misal Pav",
+    "Snacks",
+    115,
+    "Misal pav with butter pav, curd, sweet, fried papad and salad.",
+    "🥘"
+  ],
+  [
+    "Amul Butter Pav Bhaji",
+    "Snacks",
+    115,
+    "Butter pav, bhaji and salad.",
+    "🥘"
+  ],
+  [
+    "Butter Pav Extra",
+    "Snacks",
+    30,
+    "One extra butter pav.",
+    "🍞"
+  ],
+  [
+    "Veg Sandwich",
+    "Snacks",
+    75,
+    "Vegetable sandwich with tomato ketchup.",
+    "🥪"
+  ],
+  [
+    "Toast Veg Sandwich",
+    "Snacks",
+    85,
+    "Toasted vegetable sandwich.",
+    "🥪"
+  ],
+  [
+    "Cheese Toast Sandwich",
+    "Snacks",
+    105,
+    "Cheese toast sandwich.",
+    "🥪"
+  ],
+  [
+    "Bread Butter",
+    "Snacks",
+    65,
+    "Three pieces.",
+    "🍞"
+  ],
+  [
+    "Toast Bread Butter",
+    "Snacks",
+    85,
+    "Three pieces.",
+    "🍞"
+  ],
+  [
+    "Plain Maggi",
+    "Snacks",
+    110,
+    "Classic Maggi noodles.",
+    "🍜"
+  ],
+  [
+    "Masala Maggi",
+    "Snacks",
+    145,
+    "Masala Maggi noodles.",
+    "🍜"
+  ],
+  [
+    "Red Sauce Pasta",
+    "Snacks",
+    145,
+    "Pasta in red sauce.",
+    "🍝"
+  ],
+  [
+    "White Sauce Pasta",
+    "Snacks",
+    195,
+    "Pasta in white sauce.",
+    "🍝"
+  ],
+  [
+    "Chole Bhature",
+    "Snacks",
+    135,
+    "Chole, two bhature and salad.",
+    "🫘"
+  ],
+  [
+    "Puri Bhaji",
+    "Snacks",
+    95,
+    "Bhaji with five puris and salad.",
+    "🥘"
+  ],
+  [
+    "Upma",
+    "South Indian",
+    75,
+    "South Indian upma.",
+    "🥣"
+  ],
+  [
+    "Pineapple Shira",
+    "South Indian",
+    105,
+    "Pineapple-flavoured shira.",
+    "🍍"
+  ],
+  [
+    "Idli Sambhar",
+    "South Indian",
+    95,
+    "Idli served with sambhar.",
+    "🥣"
+  ],
+  [
+    "Idli Vada",
+    "South Indian",
+    105,
+    "Idli and vada.",
+    "🍘"
+  ],
+  [
+    "Two Idli Vada Sambhar",
+    "South Indian",
+    125,
+    "Two idli, vada and sambhar.",
+    "🥣"
+  ],
+  [
+    "Vada Sambhar",
+    "South Indian",
+    105,
+    "Vada served with sambhar.",
+    "🍘"
+  ],
+  [
+    "Onion Uttapam",
+    "South Indian",
+    95,
+    "Uttapam topped with onion.",
+    "🥞"
+  ],
+  [
+    "Cheese Onion Uttapam",
+    "South Indian",
+    105,
+    "Uttapam with cheese and onion.",
+    "🥞"
+  ],
+  [
+    "Plain Dosa",
+    "South Indian",
+    85,
+    "Plain dosa.",
+    "🥞"
+  ],
+  [
+    "Masala Dosa",
+    "South Indian",
+    95,
+    "Dosa with masala filling.",
+    "🥞"
+  ],
+  [
+    "Cheese Masala Dosa",
+    "South Indian",
+    135,
+    "Masala dosa with cheese.",
+    "🥞"
+  ],
+  [
+    "Mysore Masala Dosa",
+    "South Indian",
+    135,
+    "Mysore-style masala dosa.",
+    "🥞"
+  ],
+  [
+    "Schezwan Masala Dosa",
+    "South Indian",
+    115,
+    "Masala dosa with Schezwan flavour.",
+    "🥞"
+  ],
+  [
+    "Paneer Masala",
+    "Main Course",
+    160,
+    "Paneer masala (250 g).",
+    "🍛"
+  ],
+  [
+    "Paneer Tikka Masala",
+    "Main Course",
+    180,
+    "Paneer tikka masala (250 g).",
+    "🍛"
+  ],
+  [
+    "Shahi Paneer",
+    "Main Course",
+    190,
+    "Shahi paneer (250 g).",
+    "🍛"
+  ],
+  [
+    "Kaju Paneer",
+    "Main Course",
+    220,
+    "Kaju paneer (250 g).",
+    "🍛"
+  ],
+  [
+    "Kaju Masala",
+    "Main Course",
+    240,
+    "Kaju masala (250 g).",
+    "🍛"
+  ],
+  [
+    "Mutter Paneer",
+    "Main Course",
+    150,
+    "Mutter paneer (250 g).",
+    "🍛"
+  ],
+  [
+    "Palak Paneer",
+    "Main Course",
+    160,
+    "Palak paneer (250 g).",
+    "🍛"
+  ],
+  [
+    "Paneer Bhurji",
+    "Main Course",
+    200,
+    "Paneer bhurji (250 g).",
+    "🍛"
+  ],
+  [
+    "Paneer Handi",
+    "Main Course",
+    220,
+    "Paneer handi (250 g).",
+    "🍛"
+  ],
+  [
+    "Paneer Butter Masala",
+    "Main Course",
+    180,
+    "Paneer butter masala (250 g).",
+    "🍛"
+  ],
+  [
+    "Aloo Jeera",
+    "Main Course",
+    120,
+    "Aloo jeera (250 g).",
+    "🥔"
+  ],
+  [
+    "Aloo Mutter",
+    "Main Course",
+    140,
+    "Aloo mutter (250 g).",
+    "🥔"
+  ],
+  [
+    "Channa Masala",
+    "Main Course",
+    150,
+    "Channa masala (250 g).",
+    "🫘"
+  ],
+  [
+    "Aloo Gobi",
+    "Main Course",
+    140,
+    "Aloo gobi (250 g).",
+    "🥔"
+  ],
+  [
+    "Bhendi Masala",
+    "Main Course",
+    150,
+    "Bhendi masala (250 g).",
+    "🥘"
+  ],
+  [
+    "Bhendi Fry",
+    "Main Course",
+    170,
+    "Bhendi fry (250 g).",
+    "🥘"
+  ],
+  [
+    "Mixed Veg Curry",
+    "Main Course",
+    150,
+    "Mixed vegetable curry (250 g).",
+    "🥘"
+  ],
+  [
+    "Veg Handi",
+    "Main Course",
+    220,
+    "Veg handi (250 g).",
+    "🥘"
+  ],
+  [
+    "Veg Tava",
+    "Main Course",
+    190,
+    "Veg tava (250 g).",
+    "🥘"
+  ],
+  [
+    "Paneer Chatpata",
+    "Main Course",
+    210,
+    "Paneer chatpata (250 g).",
+    "🍛"
+  ],
+  [
+    "Bengan Masala",
+    "Main Course",
+    150,
+    "Bengan masala (250 g).",
+    "🍆"
+  ],
+  [
+    "Bengan Bharta",
+    "Main Course",
+    180,
+    "Bengan bharta (250 g).",
+    "🍆"
+  ],
+  [
+    "Malai Kofta",
+    "Main Course",
+    200,
+    "Malai kofta (250 g).",
+    "🍛"
+  ],
+  [
+    "Dam Aloo",
+    "Main Course",
+    180,
+    "Dam aloo (250 g).",
+    "🥔"
+  ],
+  [
+    "Veg Kadhai",
+    "Main Course",
+    220,
+    "Veg kadhai (250 g).",
+    "🥘"
+  ],
+  [
+    "Veg Kolhapuri",
+    "Main Course",
+    170,
+    "Veg Kolhapuri (250 g).",
+    "🥘"
+  ],
+  [
+    "Veg Pulav Half",
+    "Rice",
+    90,
+    "Vegetable pulao (300 g).",
+    "🍚"
+  ],
+  [
+    "Veg Pulav Full",
+    "Rice",
+    150,
+    "Vegetable pulao (500 g).",
+    "🍚"
+  ],
+  [
+    "Veg Biryani Half",
+    "Rice",
+    95,
+    "Vegetable biryani (300 g).",
+    "🍚"
+  ],
+  [
+    "Veg Biryani Full",
+    "Rice",
+    160,
+    "Vegetable biryani (500 g).",
+    "🍚"
+  ],
+  [
+    "Dal Khichada Half",
+    "Rice",
+    95,
+    "Dal khichada (300 g).",
+    "🍚"
+  ],
+  [
+    "Dal Khichada Full",
+    "Rice",
+    150,
+    "Dal khichada (500 g).",
+    "🍚"
+  ],
+  [
+    "Dal Khichdi Tadka",
+    "Rice",
+    170,
+    "Dal khichdi tadka (500 g).",
+    "🍚"
+  ],
+  [
+    "Curd Rice",
+    "Rice",
+    140,
+    "Curd rice (500 g).",
+    "🍚"
+  ],
+  [
+    "Jeera Rice 250 g",
+    "Rice",
+    80,
+    "Jeera rice (250 g).",
+    "🍚"
+  ],
+  [
+    "Jeera Rice 500 g",
+    "Rice",
+    120,
+    "Jeera rice (500 g).",
+    "🍚"
+  ],
+  [
+    "Plain Rice 250 g",
+    "Rice",
+    70,
+    "Plain rice (250 g).",
+    "🍚"
+  ],
+  [
+    "Plain Rice 500 g",
+    "Rice",
+    100,
+    "Plain rice (500 g).",
+    "🍚"
+  ],
+  [
+    "Paneer Pulav",
+    "Rice",
+    190,
+    "Paneer pulao (500 g).",
+    "🍚"
+  ],
+  [
+    "Steamed Rice",
+    "Rice",
+    110,
+    "Steamed rice (500 g).",
+    "🍚"
+  ],
+  [
+    "Masala Rice",
+    "Rice",
+    150,
+    "Masala rice (500 g).",
+    "🍚"
+  ],
+  [
+    "Veg Hyderabadi Biryani",
+    "Rice",
+    180,
+    "Vegetable Hyderabadi biryani (500 g).",
+    "🍚"
+  ],
+  [
+    "Palak Rice",
+    "Rice",
+    160,
+    "Palak rice (500 g).",
+    "🍚"
+  ],
+  [
+    "Dal Fry",
+    "Dal",
+    130,
+    "Dal fry (250 g).",
+    "🥣"
+  ],
+  [
+    "Dal Fry Tadka",
+    "Dal",
+    140,
+    "Dal fry tadka (250 g).",
+    "🥣"
+  ],
+  [
+    "Dal Fry Butter",
+    "Dal",
+    150,
+    "Butter dal fry (250 g).",
+    "🥣"
+  ],
+  [
+    "Dal Fry Kolhapuri",
+    "Dal",
+    150,
+    "Kolhapuri-style dal fry (250 g).",
+    "🥣"
+  ],
+  [
+    "Dal Makhani",
+    "Dal",
+    150,
+    "Dal makhani (250 g).",
+    "🥣"
+  ],
+  [
+    "Rajma",
+    "Dal",
+    150,
+    "Rajma (250 g).",
+    "🫘"
+  ],
+  [
+    "Shev Bhaji",
+    "Maharashtrian",
+    150,
+    "Shev bhaji (250 g).",
+    "🥘"
+  ],
+  [
+    "Pithale",
+    "Maharashtrian",
+    150,
+    "Pithale (250 g).",
+    "🥘"
+  ],
+  [
+    "Tava Besan",
+    "Maharashtrian",
+    160,
+    "Tava besan (250 g).",
+    "🥘"
+  ],
+  [
+    "Mug Methi",
+    "Maharashtrian",
+    150,
+    "Mug methi (250 g).",
+    "🥘"
+  ],
+  [
+    "Lasuni Methi",
+    "Maharashtrian",
+    160,
+    "Lasuni methi (250 g).",
+    "🥘"
+  ],
+  [
+    "Soyabean Masala",
+    "Maharashtrian",
+    150,
+    "Soyabean masala (250 g).",
+    "🥘"
+  ],
+  [
+    "Soya Chop Masala",
+    "Maharashtrian",
+    180,
+    "Soya chop masala (250 g).",
+    "🥘"
+  ],
+  [
+    "Udid Papad Churi",
+    "Maharashtrian",
+    140,
+    "Udid papad churi (5 pieces).",
+    "🥙"
+  ],
+  [
+    "Green Thecha",
+    "Maharashtrian",
+    80,
+    "Green thecha (100 g).",
+    "🌶️"
+  ],
+  [
+    "Tava Plain Roti",
+    "Roti",
+    10,
+    "Plain tava roti.",
+    "🫓"
+  ],
+  [
+    "Pure Ghee Butter Tava Roti",
+    "Roti",
+    15,
+    "Tava roti with pure ghee or butter.",
+    "🫓"
+  ],
+  [
+    "Plain Paratha",
+    "Roti",
+    30,
+    "Plain paratha.",
+    "🫓"
+  ],
+  [
+    "Pure Ghee Butter Tava Paratha",
+    "Roti",
+    35,
+    "Tava paratha with pure ghee or butter.",
+    "🫓"
+  ],
+  [
+    "Aloo Paratha",
+    "Roti",
+    150,
+    "Two aloo parathas with curd (100 g).",
+    "🫓"
+  ],
+  [
+    "Gobi Paratha",
+    "Roti",
+    150,
+    "Two gobi parathas with curd (100 g).",
+    "🫓"
+  ],
+  [
+    "Masala Paratha",
+    "Roti",
+    150,
+    "Two masala parathas with curd (100 g).",
+    "🫓"
+  ],
+  [
+    "Onion Paratha",
+    "Roti",
+    150,
+    "Two onion parathas with curd (100 g).",
+    "🫓"
+  ],
+  [
+    "Paneer Paratha",
+    "Roti",
+    180,
+    "Two paneer parathas with curd (100 g).",
+    "🫓"
+  ],
+  [
+    "Jowar Bajri Bhakri",
+    "Roti",
+    30,
+    "Jowar or bajri bhakri.",
+    "🫓"
+  ],
+  [
+    "Pure Ghee Jowar Bajri Bhakri",
+    "Roti",
+    40,
+    "Jowar or bajri bhakri with pure ghee.",
+    "🫓"
+  ],
+  [
+    "Missi Roti Plain",
+    "Roti",
+    40,
+    "Plain missi roti.",
+    "🫓"
+  ],
+  [
+    "Pure Ghee Missi Roti",
+    "Roti",
+    50,
+    "Missi roti with pure ghee.",
+    "🫓"
+  ],
+  [
+    "Curd",
+    "Curd & Sides",
+    50,
+    "Curd (250 g).",
+    "🥛"
+  ],
+  [
+    "Butter Milk 200 ml",
+    "Curd & Sides",
+    35,
+    "Butter milk (200 ml).",
+    "🥛"
+  ],
+  [
+    "Sweet Lassi 200 ml",
+    "Curd & Sides",
+    70,
+    "Sweet lassi (200 ml).",
+    "🥛"
+  ],
+  [
+    "Bundi Raita",
+    "Curd & Sides",
+    70,
+    "Bundi raita (200 g).",
+    "🥣"
+  ],
+  [
+    "Pineapple Raita",
+    "Curd & Sides",
+    90,
+    "Pineapple raita (200 g).",
+    "🥣"
+  ],
+  [
+    "Veg Raita",
+    "Curd & Sides",
+    60,
+    "Vegetable raita (200 g).",
+    "🥣"
+  ],
+  [
+    "Aloo Raita",
+    "Curd & Sides",
+    60,
+    "Aloo raita (200 g).",
+    "🥣"
+  ],
+  [
+    "Roasted Papad",
+    "Sides",
+    15,
+    "Roasted papad.",
+    "🥙"
+  ],
+  [
+    "Fry Papad",
+    "Sides",
+    20,
+    "Fried papad.",
+    "🥙"
+  ],
+  [
+    "Green Salad",
+    "Sides",
+    50,
+    "Fresh green salad.",
+    "🥗"
+  ],
+  [
+    "Tomato Salad",
+    "Sides",
+    50,
+    "Fresh tomato salad.",
+    "🥗"
+  ],
+  [
+    "Gulab Jamun",
+    "Sweets",
+    30,
+    "Two pieces of gulab jamun.",
+    "🍮"
+  ],
+  [
+    "Hot Milk 200 ml",
+    "Beverages",
+    40,
+    "Hot milk (200 ml).",
+    "🥛"
+  ],
+  [
+    "Paneer Chilli",
+    "Chinese",
+    190,
+    "Paneer chilli (450 g).",
+    "🥡"
+  ],
+  [
+    "Soyabean Chilli",
+    "Chinese",
+    160,
+    "Soyabean chilli (450 g).",
+    "🥡"
+  ],
+  [
+    "Gobi Chilli",
+    "Chinese",
+    160,
+    "Gobi chilli (450 g).",
+    "🥡"
+  ],
+  [
+    "Veg Manchurian",
+    "Chinese",
+    160,
+    "Vegetable Manchurian (450 g).",
+    "🥡"
+  ],
+  [
+    "Veg Chowmin",
+    "Chinese",
+    150,
+    "Vegetable chowmin (450 g).",
+    "🍜"
+  ],
+  [
+    "Veg Hakka Noodles",
+    "Chinese",
+    150,
+    "Vegetable Hakka noodles (450 g).",
+    "🍜"
+  ],
+  [
+    "Veg Fried Rice",
+    "Chinese",
+    150,
+    "Vegetable fried rice (450 g).",
+    "🍚"
+  ],
+  [
+    "Veg Schezwan Fried Rice",
+    "Chinese",
+    170,
+    "Vegetable Schezwan fried rice (450 g).",
+    "🍚"
+  ],
+  [
+    "Mushroom Chilli",
+    "Chinese",
+    200,
+    "Mushroom chilli (450 g).",
+    "🥡"
+  ],
+  [
+    "Potato Chilli",
+    "Chinese",
+    160,
+    "Potato chilli (450 g).",
+    "🥔"
+  ],
+  [
+    "Potato Honey Chilli",
+    "Chinese",
+    180,
+    "Potato honey chilli (450 g).",
+    "🥔"
+  ],
+  [
+    "Dal & Rice Combo",
+    "Combos",
+    150,
+    "Jeera rice, yellow dal, papad, sweet and raita.",
+    "🍱"
+  ],
+  [
+    "Roti & Seasonal Veg Combo",
+    "Combos",
+    150,
+    "Three pure-ghee rotis with seasonal vegetables.",
+    "🍱"
+  ],
+  [
+    "Paneer Kadhai Combo",
+    "Combos",
+    180,
+    "Three pure-ghee rotis with paneer kadhai.",
+    "🍱"
+  ],
+  [
+    "Veg Manchurian Combo",
+    "Combos",
+    180,
+    "Veg Manchurian served with veg fried rice.",
+    "🍱"
+  ],
+  [
+    "Paneer Chilli Combo",
+    "Combos",
+    190,
+    "Paneer chilli served with Hakka noodles.",
+    "🍱"
+  ],
+  [
+    "Amul Pavbhaji & Pulav Combo",
+    "Combos",
+    170,
+    "Two butter pav, bhaji, pulao and papad.",
+    "🍱"
+  ],
+  [
+    "Veg Manchurian & Noodles",
+    "Combos",
+    160,
+    "Veg Manchurian with noodles.",
+    "🍱"
+  ],
+  [
+    "Veg Manchurian & Fried Rice",
+    "Combos",
+    160,
+    "Veg Manchurian with fried rice.",
+    "🍱"
+  ],
+  [
+    "Dal Tadka with Jeera Rice",
+    "Combos",
+    150,
+    "Dal tadka, jeera rice, raita, papad and sweet.",
+    "🍱"
+  ],
+  [
+    "Dal Tadka with Butter Roti",
+    "Combos",
+    160,
+    "Dal tadka with three pure-ghee rotis, raita, papad and sweet.",
+    "🍱"
+  ],
+  [
+    "Shev Bhaji with Butter Roti",
+    "Combos",
+    150,
+    "Shev bhaji with three pure-ghee rotis, raita and papad.",
+    "🍱"
+  ],
+  [
+    "Kadhi Pakoda Rice Combo",
+    "Combos",
+    150,
+    "Kadhi (200 g) with rice (250 g).",
+    "🍱"
+  ],
+  [
+    "Soya Chaap Combo",
+    "Combos",
+    210,
+    "Soya chaap with three pure-ghee rotis and chutney.",
+    "🍱"
+  ],
+  [
+    "Malai Soya Chaap Combo",
+    "Combos",
+    240,
+    "Malai soya chaap with three pure-ghee rotis and chutney.",
+    "🍱"
+  ],
+  [
+    "Mushroom Masala Combo",
+    "Combos",
+    200,
+    "Mushroom masala with three pure-ghee rotis and salad.",
+    "🍱"
+  ],
+  [
+    "Rajma Tawa Roti Combo",
+    "Combos",
+    150,
+    "Rajma (200 g), three pure-ghee rotis, raita and salad.",
+    "🍱"
+  ],
+  [
+    "Chole Tawa Roti Combo",
+    "Combos",
+    150,
+    "Chole (200 g), three pure-ghee rotis, raita and salad.",
+    "🍱"
+  ],
+  [
+    "Dal Makhani Tawa Roti Combo",
+    "Combos",
+    160,
+    "Dal makhani (200 g), three pure-ghee rotis, raita and salad.",
+    "🍱"
+  ],
+  [
+    "Paneer Green Peas Tawa Roti Combo",
+    "Combos",
+    180,
+    "Paneer green peas (200 g), three pure-ghee rotis, raita and salad.",
+    "🍱"
+  ],
+  [
+    "Rajma Rice Combo",
+    "Combos",
+    150,
+    "Rajma (200 g), rice (250 g), raita and salad.",
+    "🍱"
+  ],
+  [
+    "Chole Rice Combo",
+    "Combos",
+    150,
+    "Chole (200 g), rice (250 g), raita and salad.",
+    "🍱"
+  ],
+  [
+    "Dal Makhani Rice Combo",
+    "Combos",
+    160,
+    "Dal makhani (200 g), rice (250 g), raita and salad.",
+    "🍱"
+  ],
+  [
+    "Saag Makke Ki Roti Seasonal",
+    "Combos",
+    180,
+    "Seasonal saag (200 g), two makke ki ghee rotis, raita and salad.",
+    "🍱"
+  ],
+  [
+    "Jam Bread Butter Brown Bread",
+    "Healthy Bites",
+    60,
+    "Jam and butter with brown bread.",
+    "🍞"
+  ],
+  [
+    "Bread Butter Brown Bread",
+    "Healthy Bites",
+    60,
+    "Brown bread with butter.",
+    "🍞"
+  ],
+  [
+    "Toast Bread Butter Brown Bread",
+    "Healthy Bites",
+    70,
+    "Toasted brown bread with butter.",
+    "🍞"
+  ],
+  [
+    "Veg Sandwich Brown Bread",
+    "Healthy Bites",
+    70,
+    "Vegetable sandwich made with brown bread.",
+    "🥪"
+  ],
+  [
+    "Veg Toast Sandwich Brown Bread",
+    "Healthy Bites",
+    80,
+    "Toasted vegetable sandwich with brown bread.",
+    "🥪"
+  ],
+  [
+    "Veg Cheese Sandwich Brown Bread",
+    "Healthy Bites",
+    90,
+    "Vegetable cheese sandwich with brown bread.",
+    "🥪"
+  ],
+  [
+    "Veg Grill Sandwich Brown Bread",
+    "Healthy Bites",
+    80,
+    "Grilled vegetable sandwich with brown bread.",
+    "🥪"
+  ],
+  [
+    "Veg Cheese Grill Sandwich Brown Bread",
+    "Healthy Bites",
+    100,
+    "Grilled vegetable cheese sandwich with brown bread.",
+    "🥪"
+  ],
+  [
+    "Pure Jain Jeera Dal Fry",
+    "Pure Jain",
+    120,
+    "Jain jeera dal fry (250 g).",
+    "🥣"
+  ],
+  [
+    "Pure Jain Paneer Bhurji",
+    "Pure Jain",
+    200,
+    "Jain paneer bhurji (250 g).",
+    "🍛"
+  ],
+  [
+    "Pure Jain Paneer Butter Masala",
+    "Pure Jain",
+    190,
+    "Jain paneer butter masala (250 g).",
+    "🍛"
+  ],
+  [
+    "Pure Jain Tomato Chatni",
+    "Pure Jain",
+    130,
+    "Jain tomato chatni (250 g).",
+    "🍅"
+  ],
+  [
+    "Pure Jain Tomato Green Peas",
+    "Pure Jain",
+    130,
+    "Jain tomato green peas (250 g).",
+    "🍅"
+  ],
+  [
+    "Pure Jain Mutter Masala",
+    "Pure Jain",
+    140,
+    "Jain mutter masala (250 g).",
+    "🍛"
+  ],
+  [
+    "Pure Jain Paneer Palak",
+    "Pure Jain",
+    140,
+    "Jain paneer palak (250 g).",
+    "🍛"
+  ],
+  [
+    "Pure Jain Bhindi Fry",
+    "Pure Jain",
+    180,
+    "Jain bhindi fry (250 g).",
+    "🥘"
+  ],
+  [
+    "Pure Jain Chana Masala",
+    "Pure Jain",
+    150,
+    "Jain chana masala (250 g).",
+    "🫘"
+  ],
+  [
+    "Jain Amul Pav Bhaji",
+    "Pure Jain",
+    450,
+    "Minimum three plates; three butter pav per plate.",
+    "🥘"
+  ],
+  [
+    "Sabudana Khichdi + Curd",
+    "Upvas Items",
+    95,
+    "Sabudana khichdi served with curd.",
+    "🥣"
+  ],
+  [
+    "Sabudana Wada + Curd",
+    "Upvas Items",
+    105,
+    "Sabudana wada served with curd.",
+    "🥔"
+  ],
+  [
+    "Ghee Aloo + Curd",
+    "Upvas Items",
+    105,
+    "Ghee aloo served with curd.",
+    "🥔"
+  ]
+]
