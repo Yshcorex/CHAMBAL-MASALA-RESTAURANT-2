@@ -687,7 +687,7 @@ async function load(){
 function renderDashboard(){
   $('count').textContent=records.length;
   $('active').textContent=records.filter(o=>
-    o.status!=='retained-audit'&&o.status<5
+    o.status!=='retained-audit'&&o.status<5&&!o.orderRejectedAt
   ).length;
   $('pending').textContent=records.filter(o=>
     o.paymentStatus==='Pending verification'
@@ -702,11 +702,13 @@ function renderDashboard(){
 
 function orderCard(o){
   const audit=o.status==='retained-audit';
+  const rejected=!!o.orderRejectedAt;
+  const paymentRejected=o.paymentStatus==='Payment rejected';
 
   return `<article class="order">
     <div class="row">
       <b>${esc(o.id)} · ${audit?'Text cleanup complete':esc(o.name)}</b>
-      <span class="tag">${audit?'Payment audit':esc(statuses[o.status]||'Unknown')}</span>
+      <span class="tag" style="${rejected||paymentRejected?'background:#fee2e2;color:#991b1b':''}">${audit?'Payment audit':rejected?'Order rejected':esc(statuses[o.status]||'Unknown')}</span>
     </div>
 
     ${audit
@@ -719,11 +721,19 @@ function orderCard(o){
       `
     }
 
-    <p><b>Payment:</b> ${esc(o.paymentStatus||o.payment)}
+    <p><b>Payment:</b> <span style="${paymentRejected?'color:#b91c1c;font-weight:800':''}">${esc(o.paymentStatus||o.payment)}</span>
     ${o.utr?'· UTR: '+esc(o.utr):''} · Amount: ${money(o.total)}</p>
 
     ${o.paymentVerifiedAt
       ? `<p class="muted">Verified: ${esc(o.paymentVerifiedAt)}</p>`
+      : ''
+    }
+    ${paymentRejected
+      ? `<p style="color:#b91c1c;font-weight:700">Payment rejected: ${esc(o.paymentRejectedAt||'')} · Auto-delete after 24 hours: ${esc(o.autoDeleteAt||'Scheduled')}</p>`
+      : ''
+    }
+    ${rejected
+      ? `<p style="color:#b91c1c;font-weight:700">Order rejected: ${esc(o.orderRejectionReason||'Not accepted')} · Auto-delete after 24 hours: ${esc(o.autoDeleteAt||'Scheduled')}</p>`
       : ''
     }
 
@@ -744,7 +754,7 @@ function orderCard(o){
       : ''
     }
 
-    ${!audit
+    ${!audit&&!rejected
       ? `
         <div class="row">
           <label>Order status
@@ -759,6 +769,13 @@ function orderCard(o){
       `
       : ''
     }
+    <div class="row" style="margin-top:10px;flex-wrap:wrap">
+      ${!audit&&!rejected&&o.status!==5
+        ? `<button class="danger" onclick="rejectOrder('${esc(o.id)}')">Reject order · delete after 24h</button>`
+        : ''
+      }
+      <button class="danger" onclick="deleteOrder('${esc(o.id)}')">Delete order permanently</button>
+    </div>
   </article>`;
 }
 
@@ -767,8 +784,8 @@ function renderOrders(){
 
   let list=records.filter(o=>
     f==='all'||
-    (f==='active'&&o.status!=='retained-audit'&&o.status<5)||
-    (f==='delivered'&&o.status===5)||
+    (f==='active'&&o.status!=='retained-audit'&&o.status<5&&!o.orderRejectedAt)||
+    (f==='delivered'&&o.status===5&&!o.orderRejectedAt)||
     (f==='audit'&&o.status==='retained-audit')
   );
 
@@ -781,13 +798,17 @@ function renderPayments(){
     <article class="order">
       <div class="row">
         <b>${esc(o.id)} · ${money(o.total)}</b>
-        <span class="tag">${esc(o.paymentStatus||o.payment)}</span>
+        <span class="tag" style="${o.paymentStatus==='Payment rejected'?'background:#fee2e2;color:#991b1b':''}">${esc(o.paymentStatus||o.payment)}</span>
       </div>
 
       <p>Method: ${esc(o.payment||'')} · UTR: ${esc(o.utr||'Not supplied')}</p>
 
       ${o.paymentVerifiedAt
         ? `<p class="muted">Verified: ${esc(o.paymentVerifiedAt)}</p>`
+        : ''
+      }
+      ${o.paymentStatus==='Payment rejected'
+        ? `<p style="color:#b91c1c;font-weight:700">Rejected: ${esc(o.paymentRejectedAt||'')} · Order auto-deletes after 24 hours: ${esc(o.autoDeleteAt||'Scheduled')}</p>`
         : ''
       }
 
@@ -815,6 +836,7 @@ function renderPayments(){
         ? `<p class="muted">Screenshot deletion date: ${esc(o.screenshotDeletedAt)}</p>`
         : ''
       }
+      <button class="danger" onclick="deleteOrder('${esc(o.id)}')">Delete order permanently</button>
     </article>
   `).join('')||'<p>No payment records yet.</p>';
 }
@@ -855,7 +877,7 @@ function renderCustomers(){
 
 function renderDelivery(){
   $('delivery').innerHTML=records.filter(o=>
-    o.status!=='retained-audit'
+    o.status!=='retained-audit'&&!o.orderRejectedAt
   ).map(o=>`
     <article class="order">
       <div class="row">
@@ -935,6 +957,22 @@ window.verify=(id,paymentStatus)=>
     action:'verify',
     paymentStatus
   }).catch(e=>alert(e.message));
+
+window.rejectOrder=async id=>{
+  if(!confirm('Is order ko reject karna hai? Rejected order 24 hours baad automatically delete ho jayega.'))return;
+  try{
+    await update({id,action:'reject-order'});
+    alert('Order rejected. It will be automatically deleted after 24 hours.');
+  }catch(e){alert(e.message);}
+};
+
+window.deleteOrder=async id=>{
+  if(!confirm('Is order aur iske payment screenshot ko permanently delete karna hai? Yeh action undo nahi ho sakta.'))return;
+  try{
+    await update({id,action:'delete-order'});
+    alert('Order and its stored payment screenshot have been deleted.');
+  }catch(e){alert(e.message);}
+};
 
 window.deleteProof=async id=>{
   if(!confirm('Delivered order ka payment screenshot permanently delete karna hai? Payment audit record rahega.'))return;

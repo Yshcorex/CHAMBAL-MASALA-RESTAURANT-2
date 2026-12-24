@@ -76,11 +76,33 @@ export default async (req) => {
     let body; try { body = await req.json(); } catch { return json({ error: 'Invalid request.' }, 400); }
     const order = await store.get(`order:${body.id}`, { type: 'json' }); if (!order) return json({ error: 'Order not found.' }, 404);
     if (body.action === 'status') {
-      const status = Number(body.status); if (!Number.isInteger(status) || status < 0 || status > 5 || order.status === 'retained-audit') return json({ error: 'Invalid status.' }, 400);
+      const status = Number(body.status); if (!Number.isInteger(status) || status < 0 || status > 5 || order.status === 'retained-audit' || order.orderRejectedAt) return json({ error: 'Invalid status. Rejected orders cannot be progressed.' }, 400);
       order.status = status; if (status === 5 && !order.deliveredAt) order.deliveredAt = new Date().toISOString();
     } else if (body.action === 'verify') {
       if (!['Paid — manually verified', 'Payment rejected'].includes(body.paymentStatus)) return json({ error: 'Invalid payment status.' }, 400);
-      order.paymentStatus = body.paymentStatus; order.paymentVerifiedAt = body.paymentStatus.startsWith('Paid') ? new Date().toISOString() : null;
+      if (order.payment !== 'UPI payment (manual verification)') return json({ error: 'Only UPI orders can be verified or rejected.' }, 400);
+      const now = new Date();
+      order.paymentStatus = body.paymentStatus;
+      if (body.paymentStatus.startsWith('Paid')) {
+        order.paymentVerifiedAt = now.toISOString();
+        order.paymentRejectedAt = null;
+        if (!order.orderRejectedAt) order.autoDeleteAt = null;
+      } else {
+        order.paymentVerifiedAt = null;
+        order.paymentRejectedAt = now.toISOString();
+        order.autoDeleteAt = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
+      }
+    } else if (body.action === 'reject-order') {
+      if (order.status === 5 || order.status === 'retained-audit') return json({ error: 'A delivered or archived order cannot be rejected.' }, 409);
+      if (order.orderRejectedAt) return json({ error: 'This order has already been rejected.' }, 409);
+      const now = new Date();
+      order.orderRejectedAt = now.toISOString();
+      order.orderRejectionReason = String(body.reason || 'Order not accepted by restaurant.').slice(0, 240);
+      order.autoDeleteAt = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
+    } else if (body.action === 'delete-order') {
+      if (order.screenshotKey) await store.delete(order.screenshotKey);
+      await store.delete(`order:${order.id}`);
+      return json({ ok: true, deletedId: order.id });
     } else if (body.action === 'delete-screenshot') {
       if (order.status !== 5 && order.status !== 'retained-audit' || !order.deliveredAt) return json({ error: 'Screenshot can only be deleted after delivery.' }, 409);
       if (!order.screenshotKey || order.screenshotDeletedAt) return json({ error: 'Screenshot is already deleted or unavailable.' }, 404);

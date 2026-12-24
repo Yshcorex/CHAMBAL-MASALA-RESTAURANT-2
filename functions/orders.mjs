@@ -25,7 +25,21 @@ export default async (req) => {
     if (!/^CMR-[0-9]{6}$/.test(id) || !/^[6-9][0-9]{9}$/.test(phone)) return json({ error: 'Enter a valid order ID and mobile number.' }, 400);
     const order = await db.get(`order:${id}`, { type: 'json' });
     if (!order || order.phone !== phone || order.status === 'retained-audit') return json({ error: 'No matching order found.' }, 404);
-    return json({ id: order.id, status: order.status, items: order.items || {}, createdAt: order.createdAt || order.time, deliveredAt: order.deliveredAt });
+    return json({
+      id: order.id,
+      status: order.status,
+      items: order.items || {},
+      total: order.total,
+      payment: order.payment,
+      paymentStatus: order.paymentStatus,
+      paymentVerifiedAt: order.paymentVerifiedAt || null,
+      paymentRejectedAt: order.paymentRejectedAt || null,
+      orderRejectedAt: order.orderRejectedAt || null,
+      orderRejectionReason: order.orderRejectionReason || null,
+      autoDeleteAt: order.autoDeleteAt || null,
+      createdAt: order.createdAt || order.time,
+      deliveredAt: order.deliveredAt || null
+    });
   }
   return json({ error: 'Method not allowed.' }, 405);
 };

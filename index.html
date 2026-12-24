@@ -236,7 +236,9 @@ function renderOrderConfirmation(order,target,fallbackPhone=''){
   const payment=pick('payment','paymentMethod','payment_method','payment_mode','method');
   const paymentStatus=pick('paymentStatus','payment_status');
   const isCod=String(payment||paymentStatus).toLowerCase().includes('cash on delivery')||String(payment||paymentStatus).toLowerCase()==='cod';
-  const paymentLabel=isCod?'CASH ON DELIVERY — PAY AT DELIVERY':payment?String(payment).toUpperCase()+(paymentStatus?' — '+paymentStatus:''):'PAYMENT METHOD NOT PROVIDED BY SERVER';
+  const isPaymentRejected=String(paymentStatus).toLowerCase()==='payment rejected'||!!pick('paymentRejectedAt');
+  const isOrderRejected=!!pick('orderRejectedAt');
+  const paymentLabel=isPaymentRejected?'PAYMENT REJECTED':isCod?'CASH ON DELIVERY — PAY AT DELIVERY':payment?String(payment).toUpperCase()+(paymentStatus?' — '+paymentStatus:''):'PAYMENT METHOD NOT PROVIDED BY SERVER';
   const type=pick('type','orderType','order_type');
   const address=pick('addr','address','deliveryAddress','delivery_address');
   const house=pick('house','houseNo','house_no'),landmark=pick('landmark');
@@ -278,12 +280,13 @@ Please confirm my order and share the estimated delivery time.`;
       <div style="margin-top:12px" class="sub">YOUR MOBILE NUMBER</div><div style="font-size:19px;font-weight:800">${safe(phone||'Not available')}</div>
       ${name?`<div style="margin-top:10px" class="sub">CUSTOMER NAME</div><div style="font-weight:700">${safe(name)}</div>`:''}
     </div>
-    <div style="font-weight:800">${safe(statusText(status))}</div>
-    <p class="sub">Estimated time: ${status===5?'Delivered':status>=3?'15–25 minutes':'30–45 minutes'} · Approximate estimate</p>
+    <div style="font-weight:800;${isOrderRejected?'color:#b91c1c':''}">${safe(isOrderRejected?'Order rejected by restaurant':statusText(status))}</div>
+    ${isOrderRejected?`<p style="color:#b91c1c;font-weight:700">${safe(pick('orderRejectionReason')||'The restaurant could not accept this order.')} · This order is scheduled for deletion after 24 hours.</p>`:''}
+    <p class="sub">Estimated time: ${isOrderRejected?'Order cancelled':status===5?'Delivered':status>=3?'15–25 minutes':'30–45 minutes'} · Approximate estimate</p>
     <div class="steps">${['Received','Accepted','Preparing','Ready','On way','Delivered'].map((step,index)=>`<div class="step ${index<=status?'done':''}"><div class="dot">${index<=status?'✓':index+1}</div>${step}</div>`).join('')}</div>
     <div class="sub" style="margin:12px 0">${safe(itemDisplay)}</div>
     <div style="font-weight:800;font-size:18px;margin:12px 0">Total: ${safe(totalText)}</div>
-    <div class="mutedbox" style="margin-top:10px"><b>Payment: ${safe(paymentLabel)}</b>${isCod?'<div class="sub">Pay when your order is delivered. No online payment is required for Cash on Delivery.</div>':payment?'<div class="sub">UPI payment remains pending until the restaurant verifies it.</div>':'<div class="sub">The tracking response did not include the selected payment method.</div>'}</div>
+    <div class="mutedbox" style="margin-top:10px;${isPaymentRejected?'background:#fee2e2;border:1px solid #fecaca;color:#991b1b':''}"><b>Payment: ${safe(paymentLabel)}</b>${isPaymentRejected?`<div class="sub" style="color:#991b1b">The restaurant rejected the payment proof. Please contact the restaurant before making another payment. This order is scheduled for deletion after 24 hours.</div>`:isCod?'<div class="sub">Pay when your order is delivered. No online payment is required for Cash on Delivery.</div>':payment?'<div class="sub">UPI payment remains pending until the restaurant verifies it.</div>':'<div class="sub">The tracking response did not include the selected payment method.</div>'}</div>
     <a href="${whatsappURL}" target="_blank" rel="noopener noreferrer" class="wide" style="display:block;text-align:center;text-decoration:none;margin-top:16px">Continue to WhatsApp ↗</a>
     <p class="sub" style="margin-top:10px">Your order is recorded. Save your Order ID and mobile number to track it later.</p>
   </div>`;

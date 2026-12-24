@@ -40,13 +40,16 @@ Use a unique, long password and a random session secret (at least 32 random byte
 ## Storage and retention rules
 
 - Orders and uploaded payment screenshots are stored in Netlify Blobs, not visitor `localStorage`.
+- The Owner can reject an order that the restaurant cannot accept. Rejected orders remain visible as rejected for 24 hours, then the scheduled cleanup permanently deletes the order and its uploaded payment screenshot.
+- When the Owner rejects a UPI payment, the `Payment rejected` state and rejection time are saved. Customer tracking displays the rejection. The rejected order and its uploaded payment screenshot are permanently deleted after 24 hours.
+- The Owner can also use **Delete order permanently** to immediately delete an order and its stored payment screenshot. This action cannot be undone.
 - UPI screenshot upload accepts JPG, PNG or WEBP up to 8 MB.
 - Only when an Owner marks an order **Delivered** does its 60-day retention clock start.
-- The daily scheduled cleanup removes full order/customer text after 60 days: customer name, phone, address, item list, notes and other delivery details.
+- The scheduled cleanup removes full order/customer text after 60 days: customer name, phone, address, item list, notes and other delivery details.
 - Pending, accepted, preparing, ready and out-for-delivery orders are not removed by the 60-day cleanup.
 - The 60-day cleanup **does not delete payment screenshots**. After delivery, the Owner must use **Delete screenshot** in the Admin Panel and confirm. Screenshots remain stored until that manual action.
 - After text cleanup, a compact payment-audit record remains: Order ID, UTR, amount, payment method/status, payment verification date, payment date, delivery date, screenshot deletion date and the screenshot reference while it still exists.
-- Because the cleanup is scheduled daily, the text purge occurs on the first scheduled run after the 60-day point (normally within about 24 hours).
+- The cleanup function runs every 15 minutes. Rejected orders/payment-rejected orders are removed on the first run after their 24-hour retention deadline (normally within 15 minutes after the deadline). The existing delivered-order text cleanup still begins after 60 days and runs on that same schedule.
 
 ## Free-plan storage caution
 
