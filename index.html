@@ -206,7 +206,7 @@ async function placeOrder(){
     const response=await fetch('/api/orders',{method:'POST',body:form});
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.error||'Order could not be saved. Please try again.');
-    orders.unshift(order);save();cart={};renderCart();closeCheckout();openTrack();
+    orders.unshift(order);try{const cache=JSON.parse(localStorage.getItem('cmr_order_details')||'{}');cache[order.id]=order;localStorage.setItem('cmr_order_details',JSON.stringify(cache));}catch(e){}save();cart={};renderCart();closeCheckout();openTrack();
     document.getElementById('trackId2').value=order.id;document.getElementById('trackPhone2').value=phone;
     renderOrderConfirmation(order,document.getElementById('trackResult2'));
     toast('Your order has been saved successfully.');
@@ -215,53 +215,75 @@ async function placeOrder(){
 }
 function save(){} // Orders are stored server-side in Netlify Blobs, never in visitor localStorage.
 function statusText(s){return ['Order received','Accepted by restaurant','Preparing your food','Ready for dispatch','Out for delivery','Delivered'][s]||'Order received'}
-function renderOrderConfirmation(order,target){
+function renderOrderConfirmation(order,target,fallbackPhone=''){
   if(!target)return;
   const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const entries=Object.entries(order.items||{});
-  const itemLines=entries.map(([name,qty])=>`${qty} × ${name}`).join('\n');
-  const itemDisplay=entries.map(([name,qty])=>`${qty} × ${name}`).join(' · ');
-  const isCod=String(order.payment||'').toLowerCase().includes('cash on delivery');
-  const paymentLabel=isCod?'CASH ON DELIVERY — PAY AT DELIVERY':(order.paymentStatus||'UPI PAYMENT — PENDING VERIFICATION');
-  const mapLink=order.lat!=null&&order.lng!=null?`https://www.google.com/maps?q=${encodeURIComponent(order.lat+','+order.lng)}`:'No map pin selected';
+  let cached={};
+  try{cached=JSON.parse(localStorage.getItem('cmr_order_details')||'{}')[order.id]||{}}catch(e){}
+  const merged={...cached,...order};
+  const pick=(...keys)=>{for(const key of keys){const value=merged[key];if(value!==undefined&&value!==null&&value!=='')return value;}return '';};
+  const id=pick('id','orderId','order_id');
+  const phone=pick('phone','mobile','mobileNumber','customerPhone','customer_phone')||fallbackPhone;
+  const name=pick('name','customerName','customer_name','customer');
+  const items=pick('items','orderItems','order_items')||{};
+  const entries=Array.isArray(items)?items.map(item=>[item.name||item.itemName||item.title||'Item',Number(item.quantity||item.qty||1)]):Object.entries(items);
+  const itemDisplay=entries.map(([itemName,qty])=>`${qty} × ${itemName}`).join(' · ');
+  let totalValue=pick('total','amount','grandTotal','grand_total','totalAmount','total_amount','orderTotal');
+  if(totalValue===''||!Number.isFinite(Number(totalValue))){
+    const calculated=entries.reduce((sum,[itemName,qty])=>{const menuItem=menu.find(x=>x[0]===itemName);return sum+(menuItem&&Number.isFinite(Number(menuItem[2]))?Number(menuItem[2])*Number(qty):0);},0);
+    totalValue=calculated>0?calculated:'Not available';
+  }
+  const payment=pick('payment','paymentMethod','payment_method','payment_mode','method');
+  const paymentStatus=pick('paymentStatus','payment_status');
+  const isCod=String(payment||paymentStatus).toLowerCase().includes('cash on delivery')||String(payment||paymentStatus).toLowerCase()==='cod';
+  const paymentLabel=isCod?'CASH ON DELIVERY — PAY AT DELIVERY':payment?String(payment).toUpperCase()+(paymentStatus?' — '+paymentStatus:''):'PAYMENT METHOD NOT PROVIDED BY SERVER';
+  const type=pick('type','orderType','order_type');
+  const address=pick('addr','address','deliveryAddress','delivery_address');
+  const house=pick('house','houseNo','house_no'),landmark=pick('landmark');
+  const notes=pick('notes','deliveryNotes','delivery_notes');
+  const utr=pick('utr','transactionId','transaction_id'),screenshot=pick('screenshotName','screenshot_name');
+  const lat=pick('lat','latitude'),lng=pick('lng','lon','longitude');
+  const mapLink=lat!==''&&lng!==''?`https://www.google.com/maps?q=${encodeURIComponent(lat+','+lng)}`:'No map pin selected';
+  const status=Number(pick('status','orderStatus','order_status'))||0;
+  const totalText=totalValue==='Not available'?'Not available':'₹'+totalValue;
   const message=`Namaste Chambal Masala Restaurant 2,
 
 I would like to confirm my order.
 
-Order ID: ${order.id}
-Customer: ${order.name||'Customer'}
-Mobile: ${order.phone||''}
+Order ID: ${id}
+Customer: ${name||'Customer'}
+Mobile: ${phone||'Not available'}
 
 Items:
-${itemLines}
+${entries.map(([itemName,qty])=>`${qty} × ${itemName}`).join('\n')}
 
-Total: ₹${order.total}
+Total: ${totalText}
 Payment: ${paymentLabel}
-UTR / Transaction ID: ${order.utr||'Not applicable'}
-Payment screenshot: ${order.screenshotName?'Uploaded securely with the order':'Not applicable'}
-Order type: ${order.type||'Not specified'}
+UTR / Transaction ID: ${utr||'Not applicable'}
+Payment screenshot: ${screenshot?'Uploaded securely with the order':'Not applicable'}
+Order type: ${type||'Not specified'}
 
-Delivery address: ${[order.house,order.addr].filter(Boolean).join(' ')}
-Landmark: ${order.landmark||'Not provided'}
+Delivery address: ${[house,address].filter(Boolean).join(' ')||'Not provided'}
+Landmark: ${landmark||'Not provided'}
 Map location: ${mapLink}
-Notes: ${order.notes||'None'}
+Notes: ${notes||'None'}
 
 Please confirm my order and share the estimated delivery time.`;
   const restaurantPhone=String(window.CHAMBAL_SETTINGS?.phone||'+91 94257 00099').replace(/\D/g,'');
   const whatsappURL='https://wa.me/'+restaurantPhone+'?text='+encodeURIComponent(message);
-  const status=Number(order.status)||0;
   target.innerHTML=`<div class="trackbox">
     <div class="kicker">ORDER CONFIRMATION</div><h3 style="margin:8px 0">Your order details</h3>
     <div style="background:#f5eddf;padding:13px;border-radius:12px;margin:12px 0">
-      <div class="sub">YOUR ORDER ID</div><div style="font-size:23px;font-weight:800;color:#7d2524">${safe(order.id)}</div>
-      <div style="margin-top:12px" class="sub">YOUR MOBILE NUMBER</div><div style="font-size:19px;font-weight:800">${safe(order.phone)}</div>
+      <div class="sub">YOUR ORDER ID</div><div style="font-size:23px;font-weight:800;color:#7d2524">${safe(id)}</div>
+      <div style="margin-top:12px" class="sub">YOUR MOBILE NUMBER</div><div style="font-size:19px;font-weight:800">${safe(phone||'Not available')}</div>
+      ${name?`<div style="margin-top:10px" class="sub">CUSTOMER NAME</div><div style="font-weight:700">${safe(name)}</div>`:''}
     </div>
     <div style="font-weight:800">${safe(statusText(status))}</div>
     <p class="sub">Estimated time: ${status===5?'Delivered':status>=3?'15–25 minutes':'30–45 minutes'} · Approximate estimate</p>
     <div class="steps">${['Received','Accepted','Preparing','Ready','On way','Delivered'].map((step,index)=>`<div class="step ${index<=status?'done':''}"><div class="dot">${index<=status?'✓':index+1}</div>${step}</div>`).join('')}</div>
     <div class="sub" style="margin:12px 0">${safe(itemDisplay)}</div>
-    <div style="font-weight:800;font-size:18px;margin:12px 0">Total: ₹${safe(order.total)}</div>
-    <div class="mutedbox" style="margin-top:10px"><b>Payment: ${safe(paymentLabel)}</b>${isCod?'<div class="sub">Pay when your order is delivered. No online payment is required for Cash on Delivery.</div>':'<div class="sub">UPI payment remains pending until the restaurant verifies it.</div>'}</div>
+    <div style="font-weight:800;font-size:18px;margin:12px 0">Total: ${safe(totalText)}</div>
+    <div class="mutedbox" style="margin-top:10px"><b>Payment: ${safe(paymentLabel)}</b>${isCod?'<div class="sub">Pay when your order is delivered. No online payment is required for Cash on Delivery.</div>':payment?'<div class="sub">UPI payment remains pending until the restaurant verifies it.</div>':'<div class="sub">The tracking response did not include the selected payment method.</div>'}</div>
     <a href="${whatsappURL}" target="_blank" rel="noopener noreferrer" class="wide" style="display:block;text-align:center;text-decoration:none;margin-top:16px">Continue to WhatsApp ↗</a>
     <p class="sub" style="margin-top:10px">Your order is recorded. Save your Order ID and mobile number to track it later.</p>
   </div>`;
@@ -276,11 +298,15 @@ async function trackOrder(modal=false){
     const response=await fetch('/api/orders?id='+encodeURIComponent(id)+'&phone='+encodeURIComponent(phone));
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'No matching order found. Please check the Order ID and mobile number.');
-    renderOrderConfirmation(data.order||data,target);
+    const apiOrder=data.order||data;
+    let cached={};
+    try{cached=JSON.parse(localStorage.getItem('cmr_order_details')||'{}')[id]||{}}catch(e){}
+    renderOrderConfirmation({...cached,...apiOrder},target,phone);
   }catch(error){
     target.innerHTML=`<div class="mutedbox">${String(error.message||'Unable to find this order.').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</div>`;
   }
-}function openTrack(){document.getElementById('trackBg').classList.add('show')}function closeTrack(){document.getElementById('trackBg').classList.remove('show')}
+}
+function openTrack(){document.getElementById('trackBg').classList.add('show')}function closeTrack(){document.getElementById('trackBg').classList.remove('show')}
 function setPaymentStatus(id,status){const order=orders.find(o=>o.id===id);if(!order)return;order.paymentStatus=status==='Paid'?'Paid — manually verified':'Payment rejected';save();renderAdmin();toast(status==='Paid'?'Payment marked as verified':'Payment marked as rejected')}function renderAdmin(){if(!document.getElementById('adminCount'))return;document.getElementById('adminCount').textContent=orders.length;document.getElementById('adminSales').textContent='₹'+orders.reduce((s,o)=>s+o.total,0);document.getElementById('adminPending').textContent=orders.filter(o=>o.status<5).length;document.getElementById('adminOrders').innerHTML=orders.length?orders.map(o=>`<div class="adminorder"><b>${o.id} · ${o.name}</b><div class="sub">${o.phone} · ${o.type} · ₹${o.total} · ${o.payment}</div><div class="sub">Payment: ${o.paymentStatus||o.payment}${o.utr?` · UTR: ${o.utr}`:''}</div><div class="sub">${o.addr}</div><b style="font-size:12px">${statusText(o.status)}</b><div>${o.payment==='UPI payment (manual verification)'&&o.paymentStatus==='Pending verification'?`<button onclick="setPaymentStatus('${o.id}','Paid')">Mark payment verified</button><button onclick="setPaymentStatus('${o.id}','Rejected')">Reject payment</button>`:''}${o.status<5?`<button onclick="advance('${o.id}')">${o.status===0?'Accept order': 'Next status →'}</button>`:''}<button onclick="adminTrack('${o.id}')">View tracking</button></div></div>`).join(''):'<p style="color:#d5bdb0">No orders yet. New orders will appear here after they are recorded.</p>'}function advance(id){let o=orders.find(x=>x.id===id);if(o&&o.status<5)o.status++;save();toast('Order status updated: '+statusText(o.status))}function adminTrack(id){let o=orders.find(x=>x.id===id);document.getElementById('trackId').value=id;document.getElementById('trackPhone').value=o.phone;document.getElementById('track').scrollIntoView();trackOrder()}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
 async function loadStorefrontConfig(){try{const r=await fetch('/api/admin?action=public-config',{cache:'no-store'});if(!r.ok)return;const d=await r.json();const s=d.settings||{};window.CHAMBAL_SETTINGS=s;if(Array.isArray(d.menu)&&d.menu.length){menu.splice(0,menu.length,...d.menu)}if(s.upiId)window.CHAMBAL_UPI_ID=s.upiId;if(s.upiQr)window.CHAMBAL_UPI_QR=s.upiQr;const brand=document.querySelector('.brand b');if(brand&&s.storeName)brand.textContent=s.storeName;const top=document.querySelector('.top');if(top&&s.announcement)top.textContent=s.announcement;const footer=document.querySelector('.footerinner');if(footer){const ps=footer.querySelectorAll('p');if(ps[0]&&s.announcement)ps[0].textContent=s.announcement;if(ps[1]&&s.address)ps[1].innerHTML=s.address.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c])).replace(/, /g,',<br>');}document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{if(s.phone)a.href='https://wa.me/'+String(s.phone).replace(/\D/g,'')});const catsNow=['All',...new Set(menu.map(x=>x[1]))];const chips=document.getElementById('chips');if(chips)chips.innerHTML=catsNow.map(c=>`<button class=\"chip ${c==='All'?'active':''}\" onclick=\"setCat('${c.replaceAll("'","\\'")}')\">${c}</button>`).join('');category='All';}catch(e){console.warn('Using built-in storefront defaults:',e.message)}}
