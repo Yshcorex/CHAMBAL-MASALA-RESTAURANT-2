@@ -112,8 +112,173 @@ let paymentProofObjectUrl=null;
 function updatePaymentUI(){const isUpi=document.getElementById('payment')?.value==='UPI payment (manual verification)';const panel=document.getElementById('upiPaymentPanel');if(panel)panel.style.display=isUpi?'block':'none';if(isUpi){const upi=(window.CHAMBAL_UPI_ID||'').trim();const text=document.getElementById('upiIdText');if(text)text.textContent=upi&&upi!=='CLIENT_UPI_ID_HERE'?upi:'UPI ID will be added by the restaurant';const img=document.getElementById('upiQrImage'),placeholder=document.getElementById('upiQrPlaceholder'),qr=(window.CHAMBAL_UPI_QR||'').trim();if(img&&qr){img.src=qr;img.style.display='block';if(placeholder)placeholder.style.display='none'}else if(img){img.removeAttribute('src');img.style.display='none';if(placeholder)placeholder.style.display='block'}}}
 function copyUpiId(){const upi=(window.CHAMBAL_UPI_ID||'').trim();if(!upi||upi==='CLIENT_UPI_ID_HERE')return toast('Restaurant UPI ID will be added after client shares it');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(upi).then(()=>toast('UPI ID copied')).catch(()=>toast('Please copy the UPI ID manually'));else toast('Please copy the UPI ID manually: '+upi)}
 function previewPaymentProof(){const input=document.getElementById('paymentScreenshot'),img=document.getElementById('paymentProofPreview'),file=input?.files?.[0];if(!file){img.style.display='none';return}if(!/^image\/(png|jpeg|webp)$/.test(file.type)){input.value='';return toast('Please choose a JPG, PNG or WEBP image')}if(file.size>8*1024*1024){input.value='';return toast('Screenshot must be smaller than 8 MB')}if(paymentProofObjectUrl)URL.revokeObjectURL(paymentProofObjectUrl);paymentProofObjectUrl=URL.createObjectURL(file);img.src=paymentProofObjectUrl;img.style.display='block'}
-async function placeOrder(){let name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),addr=document.getElementById('address').value.trim();if(!name||!/^[6-9]\d{9}$/.test(phone)||!addr||(addressMode==='map'&&!pin))return toast(addressMode==='map'?'Enter name, valid mobile, address and choose a map pin':'Enter name, valid mobile and complete delivery address');let isUpi=document.getElementById('payment').value==='UPI payment (manual verification)',utr=document.getElementById('paymentUtr')?.value.trim()||'',proof=document.getElementById('paymentScreenshot')?.files?.[0];if(isUpi&&(!utr||!proof))return toast('Enter the UTR number and upload your payment screenshot');if(isUpi&&(!window.CHAMBAL_UPI_ID||window.CHAMBAL_UPI_ID==='CLIENT_UPI_ID_HERE'))return toast('Restaurant UPI details are not configured yet. Please choose Cash on Delivery or contact the restaurant');let id='CMR-'+Math.floor(100000+Math.random()*900000),order={id,name,phone,addr,house:document.getElementById('house').value,landmark:document.getElementById('landmark').value,notes:document.getElementById('notes').value,type:document.getElementById('orderType').value,payment:document.getElementById('payment').value,paymentStatus:isUpi?'Pending verification':'Cash on delivery',utr:isUpi?utr:'',screenshotName:isUpi?proof.name:'',items:{...cart},total:total(),status:0,lat:addressMode==='map'?(pin?.lat||null):null,lng:addressMode==='map'?(pin?.lng||null):null,addressMode,time:new Date().toISOString()};let form=new FormData();form.append('order',JSON.stringify(order));if(isUpi)form.append('screenshot',proof,proof.name);let submit=document.querySelector('#checkoutBg .wide');if(submit){submit.disabled=true;submit.textContent='Submitting securely…'}try{let response=await fetch('/api/orders',{method:'POST',body:form});let result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Order could not be saved. Please try again.');orders.unshift(order);save();cart={};renderCart();closeCheckout();openTrack();document.getElementById('trackId2').value=id;document.getElementById('trackPhone2').value=phone;trackOrder(true);const lines=Object.entries(order.items).map(([n,q])=>`• ${q} × ${n}`).join('\n');const msg=`Namaste Chambal Masala Restaurant 2,\n\nI would like to confirm my order.\nOrder ID: ${id}\nCustomer: ${name}\nMobile: ${phone}\n\nItems:\n${lines}\n\nTotal: ₹${order.total}\nPayment: ${order.payment==='Cash on Delivery'?'CASH ON DELIVERY':'UPI PAYMENT — PENDING RESTAURANT VERIFICATION'}\nUTR / Transaction ID: ${order.utr||'Not applicable'}\nPayment screenshot: ${order.screenshotName?'Uploaded securely with the order':'Not applicable'}\nOrder type: ${order.type}\nDelivery address: ${order.house} ${order.addr}\nLandmark: ${order.landmark}\nMap location: ${order.lat&&order.lng?`https://www.openstreetmap.org/?mlat=${order.lat}&mlon=${order.lng}#map=17/${order.lat}/${order.lng}`:'Manual address provided'}\nNotes: ${order.notes}\n\nPlease confirm my order and share the estimated delivery time.`;setTimeout(()=>{document.getElementById('whatsAppNext')?.remove();const info=document.createElement('div');info.id='whatsAppInfo';info.className='whatsapp-info';info.innerHTML='<b>Your order is securely recorded.</b><p>The payment screenshot (if supplied) is uploaded with this order for the restaurant owner to review. WhatsApp is only used to contact the restaurant with your order summary.</p><small>Please review the prepared message and press Send in WhatsApp.</small>';const b=document.createElement('button');b.id='whatsAppNext';b.className='wide';b.style.marginTop='10px';b.textContent='Continue to WhatsApp ↗';b.onclick=()=>window.open('https://wa.me/'+String((window.CHAMBAL_SETTINGS?.phone||'+91 94257 00099').replace(/\D/g,''))+'?text='+encodeURIComponent(msg),'_blank','noopener');document.getElementById('trackResult2').append(info,b)},10);toast('Order securely saved.')}catch(e){toast(e.message)}finally{if(submit){submit.disabled=false;submit.textContent='Continue to place order →'}}}
-function save(){} // Orders are stored server-side in Netlify Blobs, never in visitor localStorage.function statusText(s){return ['Order received','Accepted by restaurant','Preparing your food','Ready for dispatch','Out for delivery','Delivered'][s]||'Order received'}async function trackOrder(modal=false){let id=document.getElementById(modal?'trackId2':'trackId').value.trim(),ph=document.getElementById(modal?'trackPhone2':'trackPhone').value.trim(),target=document.getElementById(modal?'trackResult2':'trackResult');if(!id||!ph){target.innerHTML='<div class="mutedbox">Enter your order ID and mobile number.</div>';return}target.innerHTML='<div class="mutedbox">Checking order…</div>';try{let r=await fetch('/api/orders?id='+encodeURIComponent(id)+'&phone='+encodeURIComponent(ph));let o=await r.json();if(!r.ok)throw new Error(o.error||'No matching order found.');target.innerHTML=`<div class="trackbox"><b>${o.id}</b><h3>${statusText(o.status)}</h3><p class="sub">Estimated time: ${o.status===5?'Delivered':o.status>=3?'15–25 minutes':'30–45 minutes'} · Approximate estimate</p><div class="steps">${['Received','Accepted','Preparing','Ready','On way','Delivered'].map((s,i)=>`<div class="step ${i<=o.status?'done':''}"><div class="dot">${i<=o.status?'✓':i+1}</div>${s}</div>`).join('')}</div><div class="sub">${o.items?Object.entries(o.items).map(([n,q])=>`${q} × ${n}`).join(' · '):''}</div></div>`}catch(e){target.innerHTML=`<div class="mutedbox">${e.message}</div>`}}function openTrack(){document.getElementById('trackBg').classList.add('show')}function closeTrack(){document.getElementById('trackBg').classList.remove('show')}
+async function placeOrder(){
+  let name=document.getElementById('custName').value.trim();
+  let phone=document.getElementById('custPhone').value.trim();
+  let addr=document.getElementById('address').value.trim();
+
+  if(!name||!/^[6-9]\\d{9}$/.test(phone)||!addr||(addressMode==='map'&&!pin)){
+    return toast(addressMode==='map'
+      ?'Enter name, valid mobile, address and choose a map pin'
+      :'Enter name, valid mobile and complete delivery address');
+  }
+
+  let isUpi=document.getElementById('payment').value==='UPI payment (manual verification)';
+  let utr=document.getElementById('paymentUtr')?.value.trim()||'';
+  let proof=document.getElementById('paymentScreenshot')?.files?.[0];
+
+  if(isUpi&&(!utr||!proof))return toast('Enter the UTR number and upload your payment screenshot');
+  if(isUpi&&(!window.CHAMBAL_UPI_ID||window.CHAMBAL_UPI_ID==='CLIENT_UPI_ID_HERE'))return toast('Restaurant UPI details are not configured yet. Please choose Cash on Delivery or contact the restaurant');
+
+  let id='CMR-'+Math.floor(100000+Math.random()*900000);
+  let order={
+    id,name,phone,addr,
+    house:document.getElementById('house').value,
+    landmark:document.getElementById('landmark').value,
+    notes:document.getElementById('notes').value,
+    type:document.getElementById('orderType').value,
+    payment:document.getElementById('payment').value,
+    paymentStatus:isUpi?'Pending verification':'Cash on delivery',
+    utr:isUpi?utr:'',
+    screenshotName:isUpi?proof.name:'',
+    items:{...cart},
+    total:total(),
+    status:0,
+    lat:addressMode==='map'?(pin?.lat||null):null,
+    lng:addressMode==='map'?(pin?.lng||null):null,
+    addressMode,
+    time:new Date().toISOString()
+  };
+
+  let form=new FormData();
+  form.append('order',JSON.stringify(order));
+  if(isUpi)form.append('screenshot',proof,proof.name);
+
+  let submit=document.querySelector('#checkoutBg .wide');
+  if(submit){submit.disabled=true;submit.textContent='Submitting securely…'}
+
+  try{
+    let response=await fetch('/api/orders',{method:'POST',body:form});
+    let result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||'Order could not be saved. Please try again.');
+
+    orders.unshift(order);
+    save();
+    cart={};
+    renderCart();
+    closeCheckout();
+    openTrack();
+
+    document.getElementById('trackId2').value=id;
+    document.getElementById('trackPhone2').value=phone;
+    await trackOrder(true);
+
+    toast('Order securely saved.');
+  }catch(e){
+    toast(e.message);
+  }finally{
+    if(submit){submit.disabled=false;submit.textContent='Continue to place order →'}
+  }
+}
+function save(){} // Orders are stored server-side in Netlify Blobs, never in visitor localStorage.
+function statusText(s){return ['Order received','Accepted by restaurant','Preparing your food','Ready for dispatch','Out for delivery','Delivered'][s]||'Order received'}
+async function trackOrder(modal=false){
+  let id=document.getElementById(modal?'trackId2':'trackId').value.trim();
+  let ph=document.getElementById(modal?'trackPhone2':'trackPhone').value.trim();
+  let target=document.getElementById(modal?'trackResult2':'trackResult');
+
+  if(!id||!ph){
+    target.innerHTML='<div class="mutedbox">Enter your order ID and mobile number.</div>';
+    return;
+  }
+
+  target.innerHTML='<div class="mutedbox">Checking order…</div>';
+
+  try{
+    let r=await fetch('/api/orders?id='+encodeURIComponent(id)+'&phone='+encodeURIComponent(ph));
+    let o=await r.json();
+    if(!r.ok)throw new Error(o.error||'No matching order found.');
+
+    const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const itemEntries=Object.entries(o.items||{});
+    const items=itemEntries.map(([n,q])=>`${q} × ${n}`).join('\n');
+    const itemDisplay=itemEntries.map(([n,q])=>`${q} × ${n}`).join(' · ');
+    const mapLink=o.lat&&o.lng
+      ?`https://www.openstreetmap.org/?mlat=${o.lat}&mlon=${o.lng}#map=17/${o.lat}/${o.lng}`
+      :'Manual address provided';
+    const paymentLabel=o.payment==='Cash on Delivery'
+      ?'CASH ON DELIVERY'
+      :(o.paymentStatus||'UPI PAYMENT — PENDING RESTAURANT VERIFICATION');
+    const message=`Namaste Chambal Masala Restaurant 2,
+
+I would like to confirm my order.
+
+Order ID: ${o.id}
+Customer: ${o.name||'Customer'}
+Mobile: ${o.phone||ph}
+
+Items:
+${items}
+
+Total: ₹${o.total}
+Payment: ${paymentLabel}
+UTR / Transaction ID: ${o.utr||'Not applicable'}
+Payment screenshot: ${o.screenshotName?'Uploaded securely with the order':'Not applicable'}
+Order type: ${o.type||'Not specified'}
+
+Delivery address: ${o.house||''} ${o.addr||''}
+Landmark: ${o.landmark||'Not provided'}
+Map location: ${mapLink}
+Notes: ${o.notes||'None'}
+
+Please confirm my order and share the estimated delivery time.`;
+
+    const restaurantPhone=String(window.CHAMBAL_SETTINGS?.phone||'+91 94257 00099').replace(/\D/g,'');
+    const whatsappURL='https://wa.me/'+restaurantPhone+'?text='+encodeURIComponent(message);
+
+    target.innerHTML=`
+      <div class="trackbox">
+        <div class="kicker">ORDER CONFIRMATION</div>
+        <h3 style="margin:8px 0">Your order details</h3>
+
+        <div style="background:#f5eddf;padding:13px;border-radius:12px;margin:12px 0">
+          <div class="sub">YOUR ORDER ID</div>
+          <div style="font-size:23px;font-weight:800;color:#7d2524">${safe(o.id)}</div>
+          <div style="margin-top:12px" class="sub">YOUR MOBILE NUMBER</div>
+          <div style="font-size:19px;font-weight:800">${safe(o.phone||ph)}</div>
+        </div>
+
+        <b>${safe(statusText(o.status))}</b>
+        <p class="sub">Estimated time: ${o.status===5?'Delivered':o.status>=3?'15–25 minutes':'30–45 minutes'} · Approximate estimate</p>
+
+        <div class="steps">
+          ${['Received','Accepted','Preparing','Ready','On way','Delivered'].map((step,i)=>`
+            <div class="step ${i<=o.status?'done':''}">
+              <div class="dot">${i<=o.status?'✓':i+1}</div>
+              ${step}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="sub" style="margin:12px 0">${safe(itemDisplay)}</div>
+        <div style="font-weight:800;margin:12px 0">Total: ₹${safe(o.total)}</div>
+
+        <a href="${whatsappURL}" target="_blank" rel="noopener noreferrer"
+           class="wide" style="display:block;text-align:center;text-decoration:none;margin-top:16px">
+          Continue to WhatsApp ↗
+        </a>
+
+        <p class="sub" style="margin-top:10px">
+          Your order is securely recorded. Please save your Order ID and mobile number to track your order later.
+          ${o.payment==='UPI payment (manual verification)'?'Your UPI payment remains pending until the restaurant verifies it.':''}
+        </p>
+      </div>
+    `;
+  }catch(e){
+    target.innerHTML=`<div class="mutedbox">${String(e.message||'Unable to find this order.').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</div>`;
+  }
+}
+function openTrack(){document.getElementById('trackBg').classList.add('show')}function closeTrack(){document.getElementById('trackBg').classList.remove('show')}
 function setPaymentStatus(id,status){const order=orders.find(o=>o.id===id);if(!order)return;order.paymentStatus=status==='Paid'?'Paid — manually verified':'Payment rejected';save();renderAdmin();toast(status==='Paid'?'Payment marked as verified':'Payment marked as rejected')}function renderAdmin(){if(!document.getElementById('adminCount'))return;document.getElementById('adminCount').textContent=orders.length;document.getElementById('adminSales').textContent='₹'+orders.reduce((s,o)=>s+o.total,0);document.getElementById('adminPending').textContent=orders.filter(o=>o.status<5).length;document.getElementById('adminOrders').innerHTML=orders.length?orders.map(o=>`<div class="adminorder"><b>${o.id} · ${o.name}</b><div class="sub">${o.phone} · ${o.type} · ₹${o.total} · ${o.payment}</div><div class="sub">Payment: ${o.paymentStatus||o.payment}${o.utr?` · UTR: ${o.utr}`:''}</div><div class="sub">${o.addr}</div><b style="font-size:12px">${statusText(o.status)}</b><div>${o.payment==='UPI payment (manual verification)'&&o.paymentStatus==='Pending verification'?`<button onclick="setPaymentStatus('${o.id}','Paid')">Mark payment verified</button><button onclick="setPaymentStatus('${o.id}','Rejected')">Reject payment</button>`:''}${o.status<5?`<button onclick="advance('${o.id}')">${o.status===0?'Accept order': 'Next status →'}</button>`:''}<button onclick="adminTrack('${o.id}')">View tracking</button></div></div>`).join(''):'<p style="color:#d5bdb0">No orders yet. New orders will appear here after they are recorded.</p>'}function advance(id){let o=orders.find(x=>x.id===id);if(o&&o.status<5)o.status++;save();toast('Order status updated: '+statusText(o.status))}function adminTrack(id){let o=orders.find(x=>x.id===id);document.getElementById('trackId').value=id;document.getElementById('trackPhone').value=o.phone;document.getElementById('track').scrollIntoView();trackOrder()}
 function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
 async function loadStorefrontConfig(){try{const r=await fetch('/api/admin?action=public-config',{cache:'no-store'});if(!r.ok)return;const d=await r.json();const s=d.settings||{};window.CHAMBAL_SETTINGS=s;if(Array.isArray(d.menu)&&d.menu.length){menu.splice(0,menu.length,...d.menu)}if(s.upiId)window.CHAMBAL_UPI_ID=s.upiId;if(s.upiQr)window.CHAMBAL_UPI_QR=s.upiQr;const brand=document.querySelector('.brand b');if(brand&&s.storeName)brand.textContent=s.storeName;const top=document.querySelector('.top');if(top&&s.announcement)top.textContent=s.announcement;const footer=document.querySelector('.footerinner');if(footer){const ps=footer.querySelectorAll('p');if(ps[0]&&s.announcement)ps[0].textContent=s.announcement;if(ps[1]&&s.address)ps[1].innerHTML=s.address.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c])).replace(/, /g,',<br>');}document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{if(s.phone)a.href='https://wa.me/'+String(s.phone).replace(/\D/g,'')});const catsNow=['All',...new Set(menu.map(x=>x[1]))];const chips=document.getElementById('chips');if(chips)chips.innerHTML=catsNow.map(c=>`<button class=\"chip ${c==='All'?'active':''}\" onclick=\"setCat('${c.replaceAll("'","\\'")}')\">${c}</button>`).join('');category='All';}catch(e){console.warn('Using built-in storefront defaults:',e.message)}}
