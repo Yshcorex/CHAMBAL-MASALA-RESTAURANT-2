@@ -1,33 +1,1090 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Chambal Masala · Owner Admin</title><style>
-:root{font-family:Inter,Arial,sans-serif;color:#24100f;background:#fff8ec;--wine:#4b1718;--gold:#d6a64d;--line:#eadfce;--muted:#826f64}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1250px;margin:26px auto;padding:0 18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:15px 0}.dark{background:#24100f;color:#fff}.field{display:grid;gap:6px;margin:10px 0}.field input,.field textarea,.field select{padding:11px;border:1px solid #d9c8b1;border-radius:9px;width:100%;background:#fff;color:#24100f}.field textarea{min-height:72px}button{padding:10px 14px;border:0;border-radius:9px;background:var(--wine);color:white;font-weight:700;cursor:pointer;margin:3px}button:disabled{opacity:.55;cursor:not-allowed}button.secondary{background:#ead9b9;color:#24100f}button.danger{background:#9d2b25}button.green{background:#247a4a}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#3a2020;border-radius:12px;padding:15px;color:#fff}.stat b{font-size:25px;display:block;margin-top:5px}.muted{color:var(--muted);font-size:13px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tabs button{background:#ead9b9;color:#24100f}.tabs button.active{background:var(--wine);color:#fff}.hidden{display:none!important}.order,.item,.customer{border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0;background:#fffdf9;color:#24100f}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#f2e6d2;font-size:12px}.error{color:#a32920}.ok{color:#247a4a}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.menurow{display:grid;grid-template-columns:1.5fr 1fr .65fr 2fr .5fr auto;gap:7px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.menurow input{min-width:0;padding:8px;border:1px solid var(--line);border-radius:7px;width:100%}img.proof{display:block;max-width:min(100%,480px);max-height:480px;object-fit:contain;margin:10px 0;border:1px solid var(--line);border-radius:8px}.notice{background:#fff4d9;border:1px solid #e9d49d;padding:12px;border-radius:10px;color:#5c4215;font-size:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.menurow{grid-template-columns:1fr 1fr}.menurow input:nth-child(4){grid-column:1/3}.grid3{grid-template-columns:1fr 1fr}}@media(max-width:540px){.wrap{margin:15px auto}.stats,.grid2,.grid3{grid-template-columns:1fr}.panel{padding:14px}}
-</style></head><body><main class="wrap"><header class="top"><div><h1 style="margin:0">Chambal Masala · Owner Panel</h1><p class="muted">Private dashboard · Netlify server-side storage</p></div><button id="logout" class="secondary hidden">Logout</button></header>
-<section id="login" class="panel" style="max-width:440px"><h2>Owner Login</h2><div class="field"><label>Admin User ID</label><input id="userId" autocomplete="username"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password"></div><button id="loginBtn">Secure Login</button><p id="loginMsg" class="muted"></p></section>
-<section id="app" class="hidden"><nav class="tabs" id="tabs"><button data-tab="dashboard" class="active">Dashboard</button><button data-tab="orders">Orders</button><button data-tab="menu">Menu</button><button data-tab="payments">Payments</button><button data-tab="customers">Customers</button><button data-tab="delivery">Delivery</button><button data-tab="reports">Reports</button><button data-tab="settings">Website Settings</button></nav>
-<section id="tab-dashboard"><div class="stats"><div class="stat">All records<b id="count">0</b></div><div class="stat">Active orders<b id="active">0</b></div><div class="stat">Pending payments<b id="pending">0</b></div><div class="stat">Delivered<b id="delivered">0</b></div></div><div class="panel dark"><div class="row"><h2>Recent Orders</h2><button id="refresh" class="secondary">Refresh</button></div><p class="muted" style="color:#dbc9b7">Delivered order text is removed after 60 days. Screenshots are retained until the Owner manually confirms deletion.</p><div id="recent"></div></div><div class="notice">Storage reminder: delivered screenshots are not auto-deleted. Review and delete them after payment verification to control Blobs usage.</div></section>
-<section id="tab-orders" class="hidden"><div class="panel"><div class="row"><h2>Order Management</h2><select id="orderFilter"><option value="all">All orders</option><option value="active">Active</option><option value="delivered">Delivered</option><option value="audit">60-day audit records</option></select></div><div id="orders"></div></div></section>
-<section id="tab-menu" class="hidden"><div class="panel"><div class="row"><div><h2>Menu Management</h2><p class="muted">Edit names, categories, prices, descriptions and emoji. Existing menu entries are loaded without removing them.</p></div><button id="addMenu" class="secondary">+ Add item</button></div><div id="menuList"></div><button id="saveMenu">Save menu changes</button><span id="menuMsg" class="muted"></span></div></section>
-<section id="tab-payments" class="hidden"><div class="panel"><h2>Payment Management</h2><p class="muted">Verify UTR against your bank/UPI app. This website does not automatically verify UPI transfers.</p><div id="payments"></div></div></section>
-<section id="tab-customers" class="hidden"><div class="panel"><h2>Customer Management</h2><p class="muted">Customer list is derived from orders currently retained. Customer details are removed from records 60 days after delivery.</p><div id="customers"></div></div></section>
-<section id="tab-delivery" class="hidden"><div class="panel"><h2>Delivery Management</h2><p class="muted">Update order progress here. Marking an order Delivered starts its 60-day text-retention period.</p><div id="delivery"></div></div></section>
-<section id="tab-reports" class="hidden"><div class="panel"><h2>Reports & Analytics</h2><div class="stats"><div class="stat">Gross order value<b id="gross">₹0</b></div><div class="stat">Paid / verified<b id="paid">₹0</b></div><div class="stat">COD orders<b id="cod">0</b></div><div class="stat">Audit records<b id="audits">0</b></div></div><div id="reportSummary" style="margin-top:18px"></div></div></section>
-<section id="tab-settings" class="hidden"><div class="panel"><h2>Website Settings</h2><p class="muted">Changes here update public contact and UPI details. API credentials and Admin login stay only in Netlify Environment Variables.</p><div class="grid2"><div class="field"><label>Restaurant Name</label><input id="sName"></div><div class="field"><label>Contact Phone</label><input id="sPhone"></div><div class="field"><label>UPI ID</label><input id="sUpi"></div><div class="field"><label>UPI QR image path (assets/...)</label><input id="sQr"></div><div class="field"><label>Address</label><textarea id="sAddress"></textarea></div><div class="field"><label>Opening Hours / Availability</label><input id="sHours"></div><div class="field"><label>Announcement</label><input id="sAnnouncement"></div></div><button id="saveSettings">Save website settings</button><span id="settingsMsg" class="muted"></span></div><div class="notice">Never enter Admin User ID, Admin Password, session secret or private API keys here. Add them in Netlify → Site configuration → Environment variables.</div></section>
-</section></main>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#173d2e">
+<title>Chambal Masala | Owner Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  font-family:'DM Sans',sans-serif;
+  color:#20352b;
+  background:#f3f5ef;
+  --green:#173d2e;
+  --green2:#24563f;
+  --green3:#e9f0e8;
+  --gold:#c99b48;
+  --cream:#fffdf8;
+  --line:#e5e9df;
+  --muted:#78857c;
+  --red:#b64038;
+  --shadow:0 8px 28px rgba(24,55,40,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3f5ef;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(201,155,72,.35);
+  outline-offset:2px
+}
+.wrap{max-width:1550px;margin:auto;padding:28px 35px 55px}
+
+/* HEADER */
+.top{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  padding:28px 32px;
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(115deg,#153829,#24563f 75%,#315f46);
+  color:#fff;
+  box-shadow:0 12px 35px rgba(23,61,46,.17)
+}
+.top:before,.top:after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+  pointer-events:none
+}
+.top:before{width:260px;height:260px;right:-60px;top:-160px;box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 55px rgba(255,255,255,.02)}
+.top:after{width:120px;height:120px;right:155px;bottom:-95px}
+.brand{position:relative;z-index:1}
+.brand-kicker{
+  color:#e6c987;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:10px;
+  font-weight:800
+}
+.top h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(25px,3vw,36px);
+  letter-spacing:-.5px;
+  margin:7px 0
+}
+.top .muted{color:#c4d3c8}
+.top-actions{position:relative;z-index:1}
+
+/* BUTTONS */
+button{
+  padding:11px 17px;
+  border:0;
+  border-radius:11px;
+  background:var(--green);
+  color:#fff;
+  font-weight:700;
+  font-size:13px;
+  transition:background .2s,transform .2s,box-shadow .2s;
+  margin:3px
+}
+button:hover{background:var(--green2);transform:translateY(-1px);box-shadow:0 5px 14px rgba(23,61,46,.13)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button.secondary{background:#e9eee6;color:var(--green)}
+button.secondary:hover{background:#dce6da}
+button.danger{background:#b64038;color:#fff}
+button.danger:hover{background:#96332d}
+button.green{background:#28764d}
+button.green:hover{background:#1e603c}
+#logout{background:#fff;color:var(--green);padding:11px 20px}
+#logout:hover{background:#f2ead9}
+
+/* PANELS */
+.panel{
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:25px;
+  margin:18px 0;
+  box-shadow:var(--shadow)
+}
+.panel h2{
+  color:var(--green);
+  font-size:21px;
+  letter-spacing:-.4px;
+  margin:0 0 12px
+}
+.panel.dark{
+  background:linear-gradient(135deg,#173d2e,#24563f);
+  color:#fff;
+  border:0
+}
+.panel.dark h2{color:#fff}
+.panel.dark .muted{color:#d1dfd4!important}
+
+/* LOGIN */
+#login{
+  max-width:440px;
+  margin:55px auto;
+  padding:34px;
+  border-radius:22px;
+  box-shadow:0 18px 55px rgba(24,55,40,.12)
+}
+#login h2{
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  margin-bottom:22px
+}
+#login button{width:100%;padding:14px;margin:12px 0 0}
+
+/* INPUTS */
+.field{display:grid;gap:8px;margin:15px 0}
+.field label{font-size:13px;font-weight:700;color:#52665a}
+.field input,.field textarea,.field select{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #dce4d9;
+  border-radius:11px;
+  background:#fff;
+  color:#20352b;
+  outline:none;
+  transition:.2s
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,155,72,.13)
+}
+.field textarea{min-height:90px;resize:vertical}
+select{
+  padding:10px 12px;
+  border:1px solid #dce4d9;
+  border-radius:10px;
+  background:#fff;
+  color:#20352b;
+  max-width:100%
+}
+
+/* NAVIGATION */
+.tabs{
+  display:flex;
+  gap:7px;
+  padding:9px;
+  margin:22px 0;
+  background:#e8ede5;
+  border:1px solid #dfe6dc;
+  border-radius:15px;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  position:sticky;
+  top:7px;
+  z-index:20;
+  box-shadow:0 5px 15px rgba(24,55,40,.04)
+}
+.tabs button{
+  flex:0 0 auto;
+  margin:0;
+  padding:12px 17px;
+  background:transparent;
+  color:#52665a;
+  border-radius:10px;
+  font-size:13px;
+  white-space:nowrap
+}
+.tabs button:hover{background:#dce6da;transform:none;box-shadow:none}
+.tabs button.active{
+  background:var(--green);
+  color:white;
+  box-shadow:0 4px 12px rgba(23,61,46,.16)
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin:18px 0
+}
+.stat{
+  position:relative;
+  overflow:hidden;
+  min-height:112px;
+  background:var(--cream);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:21px;
+  color:#738176;
+  font-size:13px;
+  font-weight:700;
+  box-shadow:var(--shadow)
+}
+.stat b{
+  display:block;
+  margin-top:12px;
+  color:var(--green);
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:-1px
+}
+.stat:after{
+  content:"";
+  position:absolute;
+  right:-20px;
+  bottom:-30px;
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  background:rgba(201,155,72,.09);
+  pointer-events:none
+}
+
+/* LAYOUT */
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:13px;
+  flex-wrap:wrap
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.error{color:#b64038;font-weight:700}
+.ok{color:#28764d;font-weight:700}
+.hidden{display:none!important}
+
+/* ORDER / CUSTOMER CARDS */
+.order,.item,.customer{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:19px;
+  margin:13px 0;
+  color:#263b30;
+  transition:.2s
+}
+.order:hover,.item:hover,.customer:hover{
+  border-color:#c7d5c8;
+  box-shadow:0 7px 22px rgba(24,55,40,.06)
+}
+.order p,.customer p{line-height:1.65}
+.order .row{margin-bottom:8px}
+.order b,.customer b{color:var(--green)}
+.tag{
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:30px;
+  background:#edf2e9;
+  color:#315b40;
+  font-size:11px;
+  font-weight:800
+}
+.notice{
+  background:#fff8e8;
+  border:1px solid #f0dfb7;
+  padding:15px 18px;
+  border-radius:13px;
+  color:#765c27;
+  font-size:13px;
+  line-height:1.6
+}
+
+/* MENU EDITOR */
+.menurow{
+  display:grid;
+  grid-template-columns:1.4fr 1fr .7fr 1.6fr .55fr auto;
+  gap:9px;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--line)
+}
+.menurow input{
+  width:100%;
+  min-width:0;
+  padding:10px;
+  border:1px solid #dce4d9;
+  border-radius:9px;
+  outline:none;
+  color:#20352b
+}
+.menurow input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,155,72,.12)
+}
+#saveMenu,#saveSettings{margin-top:17px;padding:13px 22px}
+
+/* PAYMENT IMAGE */
+img.proof{
+  display:block;
+  max-width:min(100%,480px);
+  max-height:480px;
+  object-fit:contain;
+  margin:14px 0;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:5px;
+  background:white
+}
+
+/* REPORT TABLE */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{
+  text-align:left;
+  padding:13px;
+  border-bottom:1px solid var(--line)
+}
+th{background:#edf2e9;color:var(--green);font-weight:800}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .wrap{padding:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .menurow{grid-template-columns:1fr 1fr}
+  .menurow input:nth-child(4){grid-column:1/3}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .wrap{padding:13px}
+  .top{padding:21px 18px;border-radius:17px}
+  .top h1{font-size:24px}
+  .brand-kicker{letter-spacing:2px}
+  .panel{padding:17px;border-radius:15px}
+  #login{margin:25px auto;padding:22px}
+  #login h2{font-size:25px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .stat{padding:15px;min-height:95px;border-radius:14px;font-size:11px}
+  .stat b{font-size:25px;margin-top:9px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .tabs{top:4px;gap:5px;padding:6px}
+  .tabs button{padding:10px 13px;font-size:12px}
+  .order,.customer{padding:15px}
+  .menurow{grid-template-columns:1fr 1fr;gap:7px}
+  .menurow input{font-size:13px}
+  .menurow button{grid-column:1/3}
+  button{padding:10px 13px;font-size:12px}
+  .row{align-items:flex-start}
+  .row select{max-width:100%}
+}
+@media(max-width:360px){
+  .stats{grid-template-columns:1fr}
+  .top h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-kicker">CHAMBAL MASALA · PRIVATE MANAGEMENT</div>
+    <h1>Owner Dashboard</h1>
+    <p class="muted">Restaurant operations · Orders · Payments · Management</p>
+  </div>
+  <div class="top-actions">
+    <button id="logout" class="secondary hidden">Logout</button>
+  </div>
+</header>
+
+<section id="login" class="panel">
+  <div class="brand-kicker">OWNER ACCESS</div>
+  <h2>Welcome Back</h2>
+  <p class="muted">Sign in to manage your restaurant.</p>
+
+  <div class="field">
+    <label>Admin User ID</label>
+    <input id="userId" autocomplete="username" placeholder="Enter your user ID">
+  </div>
+
+  <div class="field">
+    <label>Password</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+  </div>
+
+  <button id="loginBtn">Secure Login →</button>
+  <p id="loginMsg" class="muted"></p>
+  <p class="muted">Protected owner access · Secure server-side authentication</p>
+</section>
+
+<section id="app" class="hidden">
+
+<nav class="tabs" id="tabs">
+  <button data-tab="dashboard" class="active">Dashboard</button>
+  <button data-tab="orders">Orders</button>
+  <button data-tab="menu">Menu</button>
+  <button data-tab="payments">Payments</button>
+  <button data-tab="customers">Customers</button>
+  <button data-tab="delivery">Delivery</button>
+  <button data-tab="reports">Reports</button>
+  <button data-tab="settings">Settings</button>
+</nav>
+
+<!-- DASHBOARD -->
+<section id="tab-dashboard">
+
+  <div class="row">
+    <div>
+      <div class="brand-kicker">OVERVIEW</div>
+      <h2 style="color:var(--green);margin:5px 0">Restaurant at a glance</h2>
+      <p class="muted">Monitor your restaurant's latest activity.</p>
+    </div>
+    <button id="refresh" class="secondary">↻ Refresh data</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">All records<b id="count">0</b></div>
+    <div class="stat">Active orders<b id="active">0</b></div>
+    <div class="stat">Pending payments<b id="pending">0</b></div>
+    <div class="stat">Delivered<b id="delivered">0</b></div>
+  </div>
+
+  <div class="panel dark">
+    <div class="row">
+      <div>
+        <div class="brand-kicker">LIVE ACTIVITY</div>
+        <h2>Recent Orders</h2>
+      </div>
+      <button id="refresh" class="secondary">Refresh</button>
+    </div>
+    <p class="muted">Delivered order text is removed after 60 days. Screenshots are retained until the Owner manually confirms deletion.</p>
+    <div id="recent"></div>
+  </div>
+
+  <div class="notice">
+    <b>Storage reminder:</b> Delivered screenshots are not auto-deleted. Review and delete them after payment verification to control Blobs usage.
+  </div>
+</section>
+
+<!-- ORDERS -->
+<section id="tab-orders" class="hidden">
+  <div class="panel">
+    <div class="row">
+      <div>
+        <div class="brand-kicker">ORDER OPERATIONS</div>
+        <h2>Order Management</h2>
+        <p class="muted">Review orders and update their progress.</p>
+      </div>
+      <select id="orderFilter">
+        <option value="all">All orders</option>
+        <option value="active">Active</option>
+        <option value="delivered">Delivered</option>
+        <option value="audit">60-day audit records</option>
+      </select>
+    </div>
+    <div id="orders"></div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="tab-menu" class="hidden">
+  <div class="panel">
+    <div class="row">
+      <div>
+        <div class="brand-kicker">FOOD CATALOGUE</div>
+        <h2>Menu Management</h2>
+        <p class="muted">Edit names, categories, prices, descriptions and emoji. Existing menu entries are loaded without removing them.</p>
+      </div>
+      <button id="addMenu" class="secondary">+ Add item</button>
+    </div>
+    <div id="menuList"></div>
+    <button id="saveMenu">Save menu changes</button>
+    <span id="menuMsg" class="muted"></span>
+  </div>
+</section>
+
+<!-- PAYMENTS -->
+<section id="tab-payments" class="hidden">
+  <div class="panel">
+    <div class="brand-kicker">TRANSACTION CONTROL</div>
+    <h2>Payment Management</h2>
+    <p class="muted">Verify UTR against your bank/UPI app. This website does not automatically verify UPI transfers.</p>
+    <div id="payments"></div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="tab-customers" class="hidden">
+  <div class="panel">
+    <div class="brand-kicker">CUSTOMER DIRECTORY</div>
+    <h2>Customer Management</h2>
+    <p class="muted">Customer list is derived from orders currently retained. Customer details are removed from records 60 days after delivery.</p>
+    <div id="customers"></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="tab-delivery" class="hidden">
+  <div class="panel">
+    <div class="brand-kicker">FULFILMENT</div>
+    <h2>Delivery Management</h2>
+    <p class="muted">Update order progress here. Marking an order Delivered starts its 60-day text-retention period.</p>
+    <div id="delivery"></div>
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section id="tab-reports" class="hidden">
+  <div class="panel">
+    <div class="brand-kicker">BUSINESS INSIGHTS</div>
+    <h2>Reports & Analytics</h2>
+
+    <div class="stats">
+      <div class="stat">Gross order value<b id="gross">₹0</b></div>
+      <div class="stat">Paid / verified<b id="paid">₹0</b></div>
+      <div class="stat">COD orders<b id="cod">0</b></div>
+      <div class="stat">Audit records<b id="audits">0</b></div>
+    </div>
+
+    <div id="reportSummary" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="tab-settings" class="hidden">
+  <div class="panel">
+    <div class="brand-kicker">RESTAURANT CONFIGURATION</div>
+    <h2>Website Settings</h2>
+    <p class="muted">Changes here update public contact and UPI details. API credentials and Admin login stay only in Netlify Environment Variables.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label>Restaurant Name</label>
+        <input id="sName">
+      </div>
+      <div class="field">
+        <label>Contact Phone</label>
+        <input id="sPhone">
+      </div>
+      <div class="field">
+        <label>UPI ID</label>
+        <input id="sUpi">
+      </div>
+      <div class="field">
+        <label>UPI QR image path (assets/...)</label>
+        <input id="sQr">
+      </div>
+      <div class="field">
+        <label>Address</label>
+        <textarea id="sAddress"></textarea>
+      </div>
+      <div class="field">
+        <label>Opening Hours / Availability</label>
+        <input id="sHours">
+      </div>
+      <div class="field">
+        <label>Announcement</label>
+        <input id="sAnnouncement">
+      </div>
+    </div>
+
+    <button id="saveSettings">Save website settings</button>
+    <span id="settingsMsg" class="muted"></span>
+  </div>
+
+  <div class="notice">
+    <b>Security reminder:</b> Never enter Admin User ID, Admin Password, session secret or private API keys here. Add them in Netlify → Site configuration → Environment variables.
+  </div>
+</section>
+
+</section>
+</main>
+
 <script>
-const $=id=>document.getElementById(id);let records=[],menuItems=[],settings={};const statuses=['Order received','Accepted by restaurant','Preparing your food','Ready for dispatch','Out for delivery','Delivered'];
-async function api(action,options={}){const r=await fetch('/api/admin?action='+encodeURIComponent(action),{credentials:'same-origin',...options});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||'Request failed');return d}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function money(v){return '₹'+Number(v||0).toLocaleString('en-IN')}
-$('loginBtn').onclick=async()=>{$('loginMsg').textContent='Signing in…';try{await api('login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({userId:$('userId').value,password:$('password').value})});$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logout').classList.remove('hidden');await init()}catch(e){$('loginMsg').textContent=e.message;$('loginMsg').className='error'}};
-$('logout').onclick=async()=>{try{await api('logout',{method:'POST'})}finally{location.reload()}};$('refresh').onclick=load;$('orderFilter').onchange=renderOrders;
-$('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[id^="tab-"]').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab));if(b.dataset.tab==='reports')renderReports()};
-async function init(){try{await Promise.all([load(),loadMenu(),loadSettings()])}catch(e){alert(e.message)}}async function load(){const d=await api('orders');records=d.orders||[];renderDashboard();renderOrders();renderPayments();renderCustomers();renderDelivery();renderReports()}
-function renderDashboard(){$('count').textContent=records.length;$('active').textContent=records.filter(o=>o.status!=='retained-audit'&&o.status<5).length;$('pending').textContent=records.filter(o=>o.paymentStatus==='Pending verification').length;$('delivered').textContent=records.filter(o=>o.status===5||o.status==='retained-audit').length;$('recent').innerHTML=records.slice(0,8).map(orderCard).join('')||'<p>No orders yet.</p>'}
-function orderCard(o){const audit=o.status==='retained-audit';return `<article class="order"><div class="row"><b>${esc(o.id)} · ${audit?'Text cleanup complete':esc(o.name)}</b><span class="tag">${audit?'Payment audit':esc(statuses[o.status]||'Unknown')}</span></div>${audit?`<p class="muted">Customer/order text removed. Delivered: ${esc(o.deliveredAt||'')}</p>`:`<p>${esc(o.phone)} · ${esc(o.type)} · ${money(o.total)}</p><p>${esc(o.addr)} ${esc(o.house||'')} · ${esc(o.landmark||'')}</p><p><b>Items:</b> ${Object.entries(o.items||{}).map(([n,q])=>`${esc(q)} × ${esc(n)}`).join(', ')}</p><p class="muted">Created: ${esc(o.time||o.createdAt)} · Delivered: ${esc(o.deliveredAt||'Not yet')}</p>`}<p><b>Payment:</b> ${esc(o.paymentStatus||o.payment)} ${o.utr?'· UTR: '+esc(o.utr):''} · Amount: ${money(o.total)}</p>${o.paymentVerifiedAt?`<p class="muted">Verified: ${esc(o.paymentVerifiedAt)}</p>`:''}${o.screenshotKey&&!o.screenshotDeletedAt?`<button class="secondary" onclick="viewProof('${esc(o.id)}')">View screenshot</button>${o.status===5||audit?`<button class="danger" onclick="deleteProof('${esc(o.id)}')">Delete screenshot</button>`:''}<div id="proof-${esc(o.id)}"></div>`:''}${o.screenshotDeletedAt?`<p class="muted">Screenshot deleted by Owner: ${esc(o.screenshotDeletedAt)}</p>`:''}${!audit?`<div class="row"><label>Order status <select id="status-${esc(o.id)}">${statuses.map((s,i)=>`<option value="${i}" ${i===o.status?'selected':''}>${s}</option>`).join('')}</select></label><button onclick="setStatus('${esc(o.id)}')">Save status</button></div>`:''}</article>`}
-function renderOrders(){const f=$('orderFilter').value;let list=records.filter(o=>f==='all'||(f==='active'&&o.status!=='retained-audit'&&o.status<5)||(f==='delivered'&&o.status===5)||(f==='audit'&&o.status==='retained-audit'));$('orders').innerHTML=list.map(orderCard).join('')||'<p>No matching orders.</p>'}
-function renderPayments(){$('payments').innerHTML=records.map(o=>`<article class="order"><div class="row"><b>${esc(o.id)} · ${money(o.total)}</b><span class="tag">${esc(o.paymentStatus||o.payment)}</span></div><p>Method: ${esc(o.payment||'')} · UTR: ${esc(o.utr||'Not supplied')}</p>${o.paymentVerifiedAt?`<p class="muted">Verified: ${esc(o.paymentVerifiedAt)}</p>`:''}${o.screenshotKey&&!o.screenshotDeletedAt?`<button class="secondary" onclick="viewProof('${esc(o.id)}')">View screenshot</button>${o.status===5||o.status==='retained-audit'?`<button class="danger" onclick="deleteProof('${esc(o.id)}')">Delete screenshot</button>`:''}<div id="proof-${esc(o.id)}"></div>`:''}${o.payment==='UPI payment (manual verification)'&&o.paymentStatus==='Pending verification'?`<button class="green" onclick="verify('${esc(o.id)}','Paid — manually verified')">Verify payment</button><button class="danger" onclick="verify('${esc(o.id)}','Payment rejected')">Reject payment</button>`:''}${o.screenshotDeletedAt?`<p class="muted">Screenshot deletion date: ${esc(o.screenshotDeletedAt)}</p>`:''}</article>`).join('')||'<p>No payment records yet.</p>'}
-function renderCustomers(){const map=new Map();records.filter(o=>o.status!=='retained-audit').forEach(o=>{const key=o.phone||o.id;if(!map.has(key))map.set(key,{name:o.name,phone:o.phone,count:0,total:0,last:o.createdAt||o.time});const c=map.get(key);c.count++;c.total+=Number(o.total||0);if(new Date(o.createdAt||o.time)>new Date(c.last))c.last=o.createdAt||o.time});$('customers').innerHTML=[...map.values()].map(c=>`<article class="customer"><b>${esc(c.name)}</b><p>${esc(c.phone)} · ${c.count} order(s) · ${money(c.total)} total</p><small class="muted">Last order: ${esc(c.last||'')}</small></article>`).join('')||'<p>No retained customer details.</p>'}
-function renderDelivery(){$('delivery').innerHTML=records.filter(o=>o.status!=='retained-audit').map(o=>`<article class="order"><div class="row"><b>${esc(o.id)} · ${esc(o.name)}</b><span class="tag">${esc(statuses[o.status]||'Unknown')}</span></div><p>${esc(o.phone)} · ${esc(o.type)} · ${esc(o.addr)}</p><div class="row"><select id="delivery-${esc(o.id)}">${statuses.map((s,i)=>`<option value="${i}" ${i===o.status?'selected':''}>${s}</option>`).join('')}</select><button onclick="setDelivery('${esc(o.id)}')">Update delivery status</button></div></article>`).join('')||'<p>No active delivery records.</p>'}
-function renderReports(){const active=records.filter(o=>o.status!=='retained-audit'),gross=records.reduce((s,o)=>s+Number(o.total||0),0),paid=records.filter(o=>(o.paymentStatus||'').startsWith('Paid')).reduce((s,o)=>s+Number(o.total||0),0);$('gross').textContent=money(gross);$('paid').textContent=money(paid);$('cod').textContent=records.filter(o=>o.payment==='Cash on Delivery').length;$('audits').textContent=records.filter(o=>o.status==='retained-audit').length;$('reportSummary').innerHTML=`<p><b>Total orders:</b> ${records.length}</p><p><b>Currently active orders:</b> ${active.filter(o=>o.status<5).length}</p><p><b>Delivered orders:</b> ${records.filter(o=>o.status===5||o.status==='retained-audit').length}</p><p><b>UPI pending verification:</b> ${records.filter(o=>o.paymentStatus==='Pending verification').length}</p><p class="muted">Gross value is based on order records retained in the system, including payment-audit records. These are operational reports, not accounting statements.</p>`}
-async function update(body){await api('update',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});await load()}window.setStatus=(id)=>update({id,action:'status',status:Number($('status-'+id).value)}).catch(e=>alert(e.message));window.setDelivery=(id)=>update({id,action:'status',status:Number($('delivery-'+id).value)}).catch(e=>alert(e.message));window.verify=(id,paymentStatus)=>update({id,action:'verify',paymentStatus}).catch(e=>alert(e.message));window.deleteProof=async id=>{if(!confirm('Delivered order ka payment screenshot permanently delete karna hai? Payment audit record rahega.'))return;try{await update({id,action:'delete-screenshot'});alert('Screenshot deleted. Payment audit remains.')}catch(e){alert(e.message)}};window.viewProof=async id=>{try{const r=await fetch('/api/admin?action=screenshot&id='+encodeURIComponent(id),{credentials:'same-origin'});if(!r.ok)throw Error((await r.json()).error||'Unable to open screenshot');const blob=await r.blob(),u=URL.createObjectURL(blob);$('proof-'+id).innerHTML=`<img class="proof" src="${u}" alt="Payment screenshot">`}catch(e){alert(e.message)}};
-async function loadMenu(){const [d,base]=await Promise.all([api('menu'),fetch('/data/default-menu.json').then(r=>r.json())]);menuItems=d.menu||base;renderMenu()}function renderMenu(){$('menuList').innerHTML=menuItems.map((x,i)=>`<div class="menurow"><input aria-label="Item name" value="${esc(x[0])}" data-i="${i}" data-f="0"><input aria-label="Category" value="${esc(x[1])}" data-i="${i}" data-f="1"><input aria-label="Price" type="number" min="0" value="${x[2]===null?'':esc(x[2])}" placeholder="Price" data-i="${i}" data-f="2"><input aria-label="Description" value="${esc(x[3])}" data-i="${i}" data-f="3"><input aria-label="Emoji" value="${esc(x[4]||'🍽️')}" data-i="${i}" data-f="4"><button class="danger" onclick="removeMenuItem(${i})">Remove</button></div>`).join('')};function syncMenu(){document.querySelectorAll('#menuList input[data-i]').forEach(el=>{const i=Number(el.dataset.i),f=Number(el.dataset.f);menuItems[i][f]=f===2?(el.value===''?null:Number(el.value)):el.value})}window.removeMenuItem=i=>{if(!confirm('Is menu item ko public menu se remove karna hai?'))return;syncMenu();menuItems.splice(i,1);renderMenu()};$('addMenu').onclick=()=>{syncMenu();menuItems.push(['New item','New category',0,'Add item description','🍽️']);renderMenu()};$('saveMenu').onclick=async()=>{try{syncMenu();const d=await api('menu',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({menu:menuItems})});$('menuMsg').textContent=`Saved ${d.count} items.`;$('menuMsg').className='ok'}catch(e){$('menuMsg').textContent=e.message;$('menuMsg').className='error'}};
-async function loadSettings(){const d=await api('settings');settings=d.settings||{};for(const [id,key] of [['sName','storeName'],['sPhone','phone'],['sUpi','upiId'],['sQr','upiQr'],['sAddress','address'],['sHours','openingHours'],['sAnnouncement','announcement']])$(id).value=settings[key]||''}$('saveSettings').onclick=async()=>{const s={storeName:$('sName').value,phone:$('sPhone').value,upiId:$('sUpi').value,upiQr:$('sQr').value,address:$('sAddress').value,openingHours:$('sHours').value,announcement:$('sAnnouncement').value};try{await api('settings',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({settings:s})});$('settingsMsg').textContent='Website settings saved.';$('settingsMsg').className='ok'}catch(e){$('settingsMsg').textContent=e.message;$('settingsMsg').className='error'}};
-</script></body></html>
+const $=id=>document.getElementById(id);
+let records=[],menuItems=[],settings={};
+const statuses=['Order received','Accepted by restaurant','Preparing your food','Ready for dispatch','Out for delivery','Delivered'];
+
+async function api(action,options={}){
+  const r=await fetch('/api/admin?action='+encodeURIComponent(action),{
+    credentials:'same-origin',
+    ...options
+  });
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw Error(d.error||'Request failed');
+  return d;
+}
+
+function esc(s){
+  return String(s??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function money(v){
+  return '₹'+Number(v||0).toLocaleString('en-IN');
+}
+
+$('loginBtn').onclick=async()=>{
+  $('loginMsg').textContent='Signing in…';
+  try{
+    await api('login',{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({
+        userId:$('userId').value,
+        password:$('password').value
+      })
+    });
+    $('login').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('logout').classList.remove('hidden');
+    await init();
+  }catch(e){
+    $('loginMsg').textContent=e.message;
+    $('loginMsg').className='error';
+  }
+};
+
+$('logout').onclick=async()=>{
+  try{await api('logout',{method:'POST'})}
+  finally{location.reload()}
+};
+
+$('refresh').onclick=load;
+$('orderFilter').onchange=renderOrders;
+
+$('tabs').onclick=e=>{
+  const b=e.target.closest('button[data-tab]');
+  if(!b)return;
+
+  document.querySelectorAll('#tabs button').forEach(x=>{
+    x.classList.toggle('active',x===b);
+  });
+
+  document.querySelectorAll('[id^="tab-"]').forEach(x=>{
+    x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab);
+  });
+
+  if(b.dataset.tab==='reports')renderReports();
+};
+
+async function init(){
+  try{
+    await Promise.all([load(),loadMenu(),loadSettings()]);
+  }catch(e){
+    alert(e.message);
+  }
+}
+
+async function load(){
+  const d=await api('orders');
+  records=d.orders||[];
+  renderDashboard();
+  renderOrders();
+  renderPayments();
+  renderCustomers();
+  renderDelivery();
+  renderReports();
+}
+
+function renderDashboard(){
+  $('count').textContent=records.length;
+  $('active').textContent=records.filter(o=>
+    o.status!=='retained-audit'&&o.status<5
+  ).length;
+  $('pending').textContent=records.filter(o=>
+    o.paymentStatus==='Pending verification'
+  ).length;
+  $('delivered').textContent=records.filter(o=>
+    o.status===5||o.status==='retained-audit'
+  ).length;
+
+  $('recent').innerHTML=records.slice(0,8).map(orderCard).join('')||
+    '<p>No orders yet.</p>';
+}
+
+function orderCard(o){
+  const audit=o.status==='retained-audit';
+
+  return `<article class="order">
+    <div class="row">
+      <b>${esc(o.id)} · ${audit?'Text cleanup complete':esc(o.name)}</b>
+      <span class="tag">${audit?'Payment audit':esc(statuses[o.status]||'Unknown')}</span>
+    </div>
+
+    ${audit
+      ? `<p class="muted">Customer/order text removed. Delivered: ${esc(o.deliveredAt||'')}</p>`
+      : `
+        <p>${esc(o.phone)} · ${esc(o.type)} · ${money(o.total)}</p>
+        <p>${esc(o.addr)} ${esc(o.house||'')} · ${esc(o.landmark||'')}</p>
+        <p><b>Items:</b> ${Object.entries(o.items||{}).map(([n,q])=>`${esc(q)} × ${esc(n)}`).join(', ')}</p>
+        <p class="muted">Created: ${esc(o.time||o.createdAt)} · Delivered: ${esc(o.deliveredAt||'Not yet')}</p>
+      `
+    }
+
+    <p><b>Payment:</b> ${esc(o.paymentStatus||o.payment)}
+    ${o.utr?'· UTR: '+esc(o.utr):''} · Amount: ${money(o.total)}</p>
+
+    ${o.paymentVerifiedAt
+      ? `<p class="muted">Verified: ${esc(o.paymentVerifiedAt)}</p>`
+      : ''
+    }
+
+    ${o.screenshotKey&&!o.screenshotDeletedAt
+      ? `
+        <button class="secondary" onclick="viewProof('${esc(o.id)}')">View screenshot</button>
+        ${o.status===5||audit
+          ? `<button class="danger" onclick="deleteProof('${esc(o.id)}')">Delete screenshot</button>`
+          : ''
+        }
+        <div id="proof-${esc(o.id)}"></div>
+      `
+      : ''
+    }
+
+    ${o.screenshotDeletedAt
+      ? `<p class="muted">Screenshot deleted by Owner: ${esc(o.screenshotDeletedAt)}</p>`
+      : ''
+    }
+
+    ${!audit
+      ? `
+        <div class="row">
+          <label>Order status
+            <select id="status-${esc(o.id)}">
+              ${statuses.map((s,i)=>`
+                <option value="${i}" ${i===o.status?'selected':''}>${s}</option>
+              `).join('')}
+            </select>
+          </label>
+          <button onclick="setStatus('${esc(o.id)}')">Save status</button>
+        </div>
+      `
+      : ''
+    }
+  </article>`;
+}
+
+function renderOrders(){
+  const f=$('orderFilter').value;
+
+  let list=records.filter(o=>
+    f==='all'||
+    (f==='active'&&o.status!=='retained-audit'&&o.status<5)||
+    (f==='delivered'&&o.status===5)||
+    (f==='audit'&&o.status==='retained-audit')
+  );
+
+  $('orders').innerHTML=list.map(orderCard).join('')||
+    '<p>No matching orders.</p>';
+}
+
+function renderPayments(){
+  $('payments').innerHTML=records.map(o=>`
+    <article class="order">
+      <div class="row">
+        <b>${esc(o.id)} · ${money(o.total)}</b>
+        <span class="tag">${esc(o.paymentStatus||o.payment)}</span>
+      </div>
+
+      <p>Method: ${esc(o.payment||'')} · UTR: ${esc(o.utr||'Not supplied')}</p>
+
+      ${o.paymentVerifiedAt
+        ? `<p class="muted">Verified: ${esc(o.paymentVerifiedAt)}</p>`
+        : ''
+      }
+
+      ${o.screenshotKey&&!o.screenshotDeletedAt
+        ? `
+          <button class="secondary" onclick="viewProof('${esc(o.id)}')">View screenshot</button>
+          ${o.status===5||o.status==='retained-audit'
+            ? `<button class="danger" onclick="deleteProof('${esc(o.id)}')">Delete screenshot</button>`
+            : ''
+          }
+          <div id="proof-${esc(o.id)}"></div>
+        `
+        : ''
+      }
+
+      ${o.payment==='UPI payment (manual verification)'&&o.paymentStatus==='Pending verification'
+        ? `
+          <button class="green" onclick="verify('${esc(o.id)}','Paid — manually verified')">Verify payment</button>
+          <button class="danger" onclick="verify('${esc(o.id)}','Payment rejected')">Reject payment</button>
+        `
+        : ''
+      }
+
+      ${o.screenshotDeletedAt
+        ? `<p class="muted">Screenshot deletion date: ${esc(o.screenshotDeletedAt)}</p>`
+        : ''
+      }
+    </article>
+  `).join('')||'<p>No payment records yet.</p>';
+}
+
+function renderCustomers(){
+  const map=new Map();
+
+  records.filter(o=>o.status!=='retained-audit').forEach(o=>{
+    const key=o.phone||o.id;
+
+    if(!map.has(key)){
+      map.set(key,{
+        name:o.name,
+        phone:o.phone,
+        count:0,
+        total:0,
+        last:o.createdAt||o.time
+      });
+    }
+
+    const c=map.get(key);
+    c.count++;
+    c.total+=Number(o.total||0);
+
+    if(new Date(o.createdAt||o.time)>new Date(c.last)){
+      c.last=o.createdAt||o.time;
+    }
+  });
+
+  $('customers').innerHTML=[...map.values()].map(c=>`
+    <article class="customer">
+      <b>${esc(c.name)}</b>
+      <p>${esc(c.phone)} · ${c.count} order(s) · ${money(c.total)} total</p>
+      <small class="muted">Last order: ${esc(c.last||'')}</small>
+    </article>
+  `).join('')||'<p>No retained customer details.</p>';
+}
+
+function renderDelivery(){
+  $('delivery').innerHTML=records.filter(o=>
+    o.status!=='retained-audit'
+  ).map(o=>`
+    <article class="order">
+      <div class="row">
+        <b>${esc(o.id)} · ${esc(o.name)}</b>
+        <span class="tag">${esc(statuses[o.status]||'Unknown')}</span>
+      </div>
+
+      <p>${esc(o.phone)} · ${esc(o.type)} · ${esc(o.addr)}</p>
+
+      <div class="row">
+        <select id="delivery-${esc(o.id)}">
+          ${statuses.map((s,i)=>`
+            <option value="${i}" ${i===o.status?'selected':''}>${s}</option>
+          `).join('')}
+        </select>
+        <button onclick="setDelivery('${esc(o.id)}')">Update delivery status</button>
+      </div>
+    </article>
+  `).join('')||'<p>No active delivery records.</p>';
+}
+
+function renderReports(){
+  const active=records.filter(o=>o.status!=='retained-audit');
+
+  const gross=records.reduce((s,o)=>
+    s+Number(o.total||0),0
+  );
+
+  const paid=records.filter(o=>
+    (o.paymentStatus||'').startsWith('Paid')
+  ).reduce((s,o)=>s+Number(o.total||0),0);
+
+  $('gross').textContent=money(gross);
+  $('paid').textContent=money(paid);
+  $('cod').textContent=records.filter(o=>
+    o.payment==='Cash on Delivery'
+  ).length;
+  $('audits').textContent=records.filter(o=>
+    o.status==='retained-audit'
+  ).length;
+
+  $('reportSummary').innerHTML=`
+    <p><b>Total orders:</b> ${records.length}</p>
+    <p><b>Currently active orders:</b> ${active.filter(o=>o.status<5).length}</p>
+    <p><b>Delivered orders:</b> ${records.filter(o=>o.status===5||o.status==='retained-audit').length}</p>
+    <p><b>UPI pending verification:</b> ${records.filter(o=>o.paymentStatus==='Pending verification').length}</p>
+    <p class="muted">Gross value is based on order records retained in the system, including payment-audit records. These are operational reports, not accounting statements.</p>
+  `;
+}
+
+async function update(body){
+  await api('update',{
+    method:'POST',
+    headers:{'content-type':'application/json'},
+    body:JSON.stringify(body)
+  });
+  await load();
+}
+
+window.setStatus=id=>
+  update({
+    id,
+    action:'status',
+    status:Number($('status-'+id).value)
+  }).catch(e=>alert(e.message));
+
+window.setDelivery=id=>
+  update({
+    id,
+    action:'status',
+    status:Number($('delivery-'+id).value)
+  }).catch(e=>alert(e.message));
+
+window.verify=(id,paymentStatus)=>
+  update({
+    id,
+    action:'verify',
+    paymentStatus
+  }).catch(e=>alert(e.message));
+
+window.deleteProof=async id=>{
+  if(!confirm('Delivered order ka payment screenshot permanently delete karna hai? Payment audit record rahega.'))return;
+
+  try{
+    await update({id,action:'delete-screenshot'});
+    alert('Screenshot deleted. Payment audit remains.');
+  }catch(e){
+    alert(e.message);
+  }
+};
+
+window.viewProof=async id=>{
+  try{
+    const r=await fetch(
+      '/api/admin?action=screenshot&id='+encodeURIComponent(id),
+      {credentials:'same-origin'}
+    );
+
+    if(!r.ok){
+      const error=await r.json().catch(()=>({}));
+      throw Error(error.error||'Unable to open screenshot');
+    }
+
+    const blob=await r.blob();
+    const u=URL.createObjectURL(blob);
+
+    $('proof-'+id).innerHTML=
+      `<img class="proof" src="${u}" alt="Payment screenshot">`;
+
+  }catch(e){
+    alert(e.message);
+  }
+};
+
+async function loadMenu(){
+  const [d,base]=await Promise.all([
+    api('menu'),
+    fetch('/data/default-menu.json').then(r=>r.json())
+  ]);
+
+  menuItems=d.menu||base;
+  renderMenu();
+}
+
+function renderMenu(){
+  $('menuList').innerHTML=menuItems.map((x,i)=>`
+    <div class="menurow">
+      <input aria-label="Item name" value="${esc(x[0])}" data-i="${i}" data-f="0">
+      <input aria-label="Category" value="${esc(x[1])}" data-i="${i}" data-f="1">
+      <input aria-label="Price" type="number" min="0" value="${x[2]===null?'':esc(x[2])}" placeholder="Price" data-i="${i}" data-f="2">
+      <input aria-label="Description" value="${esc(x[3])}" data-i="${i}" data-f="3">
+      <input aria-label="Emoji" value="${esc(x[4]||'🍽️')}" data-i="${i}" data-f="4">
+      <button class="danger" onclick="removeMenuItem(${i})">Remove</button>
+    </div>
+  `).join('');
+}
+
+function syncMenu(){
+  document.querySelectorAll('#menuList input[data-i]').forEach(el=>{
+    const i=Number(el.dataset.i);
+    const f=Number(el.dataset.f);
+
+    menuItems[i][f]=f===2
+      ? (el.value===''?null:Number(el.value))
+      : el.value;
+  });
+}
+
+window.removeMenuItem=i=>{
+  if(!confirm('Is menu item ko public menu se remove karna hai?'))return;
+  syncMenu();
+  menuItems.splice(i,1);
+  renderMenu();
+};
+
+$('addMenu').onclick=()=>{
+  syncMenu();
+  menuItems.push([
+    'New item',
+    'New category',
+    0,
+    'Add item description',
+    '🍽️'
+  ]);
+  renderMenu();
+};
+
+$('saveMenu').onclick=async()=>{
+  try{
+    syncMenu();
+
+    const d=await api('menu',{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({menu:menuItems})
+    });
+
+    $('menuMsg').textContent=`Saved ${d.count} items.`;
+    $('menuMsg').className='ok';
+
+  }catch(e){
+    $('menuMsg').textContent=e.message;
+    $('menuMsg').className='error';
+  }
+};
+
+async function loadSettings(){
+  const d=await api('settings');
+  settings=d.settings||{};
+
+  for(const [id,key] of [
+    ['sName','storeName'],
+    ['sPhone','phone'],
+    ['sUpi','upiId'],
+    ['sQr','upiQr'],
+    ['sAddress','address'],
+    ['sHours','openingHours'],
+    ['sAnnouncement','announcement']
+  ]){
+    $(id).value=settings[key]||'';
+  }
+}
+
+$('saveSettings').onclick=async()=>{
+  const s={
+    storeName:$('sName').value,
+    phone:$('sPhone').value,
+    upiId:$('sUpi').value,
+    upiQr:$('sQr').value,
+    address:$('sAddress').value,
+    openingHours:$('sHours').value,
+    announcement:$('sAnnouncement').value
+  };
+
+  try{
+    await api('settings',{
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body:JSON.stringify({settings:s})
+    });
+
+    $('settingsMsg').textContent='Website settings saved.';
+    $('settingsMsg').className='ok';
+
+  }catch(e){
+    $('settingsMsg').textContent=e.message;
+    $('settingsMsg').className='error';
+  }
+};
+</script>
+</body>
+</html>
