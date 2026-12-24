@@ -1,3 +1,4 @@
+
 [build]
   command = "npm install && node build.js"
   publish = "."
@@ -25,15 +26,15 @@
 
 [[redirects]]
   from = "/api/orders"
-  to = "/.netlify/functions/api-orders"
+  to = "/.netlify/functions/orders"
   status = 200
 
 [[redirects]]
   from = "/api/admin"
-  to = "/.netlify/functions/api-admin"
+  to = "/.netlify/functions/admin"
   status = 200
 
 [[redirects]]
   from = "/api/geo"
-  to = "/.netlify/functions/api-geo"
+  to = "/.netlify/functions/geo"
   status = 200
