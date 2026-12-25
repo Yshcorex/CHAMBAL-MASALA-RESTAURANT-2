@@ -739,12 +739,12 @@ function orderCard(o){
 
     ${o.screenshotKey&&!o.screenshotDeletedAt
       ? `
-        <button class="secondary" onclick="viewProof('${esc(o.id)}')">View screenshot</button>
+        <button class="secondary" onclick="viewProof('${esc(o.id)}',this)">View screenshot</button>
         ${o.status===5||audit
           ? `<button class="danger" onclick="deleteProof('${esc(o.id)}')">Delete screenshot</button>`
           : ''
         }
-        <div id="proof-${esc(o.id)}"></div>
+        <div class="proof-viewer" data-order-id="${esc(o.id)}"></div>
       `
       : ''
     }
@@ -814,12 +814,12 @@ function renderPayments(){
 
       ${o.screenshotKey&&!o.screenshotDeletedAt
         ? `
-          <button class="secondary" onclick="viewProof('${esc(o.id)}')">View screenshot</button>
+          <button class="secondary" onclick="viewProof('${esc(o.id)}',this)">View screenshot</button>
           ${o.status===5||o.status==='retained-audit'
             ? `<button class="danger" onclick="deleteProof('${esc(o.id)}')">Delete screenshot</button>`
             : ''
           }
-          <div id="proof-${esc(o.id)}"></div>
+          <div class="proof-viewer" data-order-id="${esc(o.id)}"></div>
         `
         : ''
       }
@@ -985,11 +985,18 @@ window.deleteProof=async id=>{
   }
 };
 
-window.viewProof=async id=>{
+window.viewProof=async (id,button)=>{
   try{
+    // Each admin tab can contain a card for the same order ID. Resolve the
+    // screenshot target inside the exact card whose button was clicked.
+    const card=button?.closest('.order');
+    const target=card?.querySelector('.proof-viewer');
+    if(!target)throw Error('Screenshot viewer is not available in this order card.');
+
+    target.textContent='Loading screenshot…';
     const r=await fetch(
       '/api/admin?action=screenshot&id='+encodeURIComponent(id),
-      {credentials:'same-origin'}
+      {credentials:'same-origin',cache:'no-store'}
     );
 
     if(!r.ok){
@@ -999,9 +1006,7 @@ window.viewProof=async id=>{
 
     const blob=await r.blob();
     const u=URL.createObjectURL(blob);
-
-    $('proof-'+id).innerHTML=
-      `<img class="proof" src="${u}" alt="Payment screenshot">`;
+    target.innerHTML=`<img class="proof" src="${u}" alt="Payment screenshot for order ${esc(id)}">`;
 
   }catch(e){
     alert(e.message);
