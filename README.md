@@ -2,6 +2,14 @@
 
 This project keeps the existing customer storefront, menu, cart, checkout, map/manual address flow, UPI/COD selection, WhatsApp order summary, customer order tracking, item details and ratings. The Netlify Admin Panel is added at `/admin.html`.
 
+
+## Public website flow
+
+- `index.html` is the restaurant introduction/brand website, based on the client's public business information.
+- The **View Menu & Order** links open `menu.html`.
+- `menu.html` is an unchanged copy of the previous customer ordering storefront (`index.html` before this introduction-page addition). Its menu, cart, checkout, payment, WhatsApp order, tracking and existing integrations are retained.
+- The Owner Admin Panel remains at `/admin.html`.
+
 ## Included Admin Panel
 
 - Owner-only login with credentials stored in Netlify Environment Variables.
