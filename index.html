@@ -55,12 +55,27 @@
 .behind-copy{padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
 .behind-copy h3{font:700 27px 'Playfair Display';margin:9px 0 10px}
 .behind-copy p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
-.process-video-wrap{min-height:0;position:relative;width:100%;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:#2b1110;display:grid;place-items:center}
-.process-video{display:block;width:100%;height:100%;max-height:520px;aspect-ratio:auto;object-fit:contain;background:#1d0d0d}
-.process-video-wrap.is-portrait{width:min(100%,360px);aspect-ratio:9/16;min-height:0;justify-self:center}
-.process-video-wrap.is-portrait .process-video{max-height:min(78vh,680px)}
-.process-video-wrap.is-landscape{width:100%;aspect-ratio:16/9;min-height:0}
-.process-video-wrap.is-landscape .process-video{max-height:520px}
+.process-video-wrap{min-height:210px;position:relative;width:100%;aspect-ratio:16/9;border-radius:17px;overflow:hidden;background:#1d0d0d;display:grid;place-items:center}
+.process-video{display:block;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:contain;background:#1d0d0d}
+.process-media-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;min-width:0}
+.process-video-wrap.is-portrait{width:min(100%,340px);height:auto;aspect-ratio:9/16;min-height:0;justify-self:center;align-self:start}
+.process-video-wrap.is-portrait .process-video{width:100%;height:100%;object-fit:contain}
+.process-video-wrap .process-video[hidden]{display:none!important}
+.video-placeholder[hidden]{display:none!important}
+.instagram-post-card{min-width:0;max-width:520px;width:100%;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 24px #48220c08}
+.instagram-post-heading{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--ink)}
+.instagram-post-heading strong{display:block;font-size:13px}
+.instagram-post-heading small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.instagram-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#f7e9dd;color:#9b3b59;font-size:25px;line-height:1}
+.instagram-media{box-sizing:border-box!important}
+.instagram-open-link{display:flex;justify-content:center;align-items:center;margin-top:12px;border-radius:24px;padding:11px 16px;background:#4b1718;color:#fff;font-size:12px;font-weight:800;text-align:center}
+.process-video-wrap.is-landscape{width:100%;height:auto;aspect-ratio:16/9;min-height:0}
+@media(max-width:520px){.process-media-stack{gap:14px}.process-video-wrap.is-portrait{width:min(100%,320px);height:auto;min-height:0;aspect-ratio:9/16}.instagram-post-card{padding:11px}.instagram-open-link{font-size:11px}}
+
+.process-video-wrap.is-portrait{width:min(100%,340px);height:min(76vh,620px);height:min(76svh,620px);aspect-ratio:9/16;min-height:300px;justify-self:center}
+.process-video-wrap.is-portrait .process-video{width:100%;height:100%;max-height:none;object-fit:contain}
+.process-video-wrap.is-landscape{width:100%;height:auto;aspect-ratio:16/9;min-height:0}
+.process-video-wrap.is-landscape .process-video{width:100%;height:100%;max-height:none;object-fit:contain}
 .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#71342b,#25100f 70%)}
 .video-placeholder strong{font:700 20px 'Playfair Display'}
 .video-placeholder p{font-size:12px;line-height:1.65;color:#ead9c9;max-width:360px;margin:0}
@@ -94,6 +109,117 @@
  .service-media{height:165px}.service-body{padding:19px}.gallery-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,220px)}.gallery-card:first-child{grid-row:auto;grid-column:auto}
  .restaurant-menu-showcase{margin-top:56px;padding:0 14px}.menu-photo-grid{grid-template-columns:1fr}.menu-photo{min-height:260px}.menu-showcase-panel{padding:24px 17px;border-radius:20px}
  .process-video-wrap{min-height:0}.process-video-wrap.is-portrait{min-height:0}.behind-scenes{padding:16px}.hero-showcase-caption{font-size:9px}
+}
+
+
+/* Final responsive hardening: prevent mobile text clipping and horizontal overflow. */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word}
+img,video{max-width:100%}
+.nav{gap:12px;min-width:0}
+.brand{min-width:0;flex:1 1 auto;gap:10px}
+.brand>span{min-width:0}
+.brand b,.brand small{max-width:100%;overflow-wrap:break-word}
+.nav-cta{flex:0 1 auto;max-width:42%;white-space:normal;text-align:center;line-height:1.25}
+.hero,.section,.restaurant-menu-showcase{width:100%;min-width:0}
+.hero-copy,.hero-art,.story-card,.promise,.service,.service-body,.feature-band,.contact-card,.behind-scenes,.behind-copy,.menu-showcase-panel{min-width:0}
+.hero h1,.section h2,.story-card h3,.feature-band h2,.behind-copy h3,.menu-order-cta h3{max-width:100%;overflow-wrap:break-word;word-break:normal}
+.hero p,.section-head p,.story-card p,.service p,.feature-band p,.contact-card p,.behind-copy p,.menu-order-cta p{overflow-wrap:break-word}
+.btn,.nav-cta{max-width:100%;}
+@media(max-width:520px){
+ .top{font-size:9px;line-height:1.45;letter-spacing:.65px;padding:8px 12px}
+ .nav{height:auto;min-height:64px;padding:9px 13px;gap:8px}
+ .brand{gap:8px}
+ .brand-logo{width:40px;height:40px;flex:0 0 40px}
+ .brand b{font-size:13px;line-height:1.15;letter-spacing:-.2px}
+ .brand small{font-size:7px;letter-spacing:.85px;line-height:1.25}
+ .nav-cta{max-width:40%;padding:9px 10px;font-size:10px;letter-spacing:0}
+ .hero{margin:10px auto 0;width:calc(100% - 20px);padding:34px 18px 23px;border-radius:18px;grid-template-columns:minmax(0,1fr);}
+ .hero-copy{width:100%;}
+ .hero h1{font-size:clamp(31px,8.8vw,37px);line-height:1.18;letter-spacing:-.5px;margin:15px 0 12px;}
+ .hero p{font-size:13px;line-height:1.7;}
+ .hero-actions{gap:9px;margin-top:20px;}
+ .hero-actions .btn{width:100%;min-height:44px;padding:12px 14px;font-size:12px;}
+ .hero-art{min-height:0;padding:16px 0 0;}
+ .hero-showcase{width:min(100%,280px);padding:14px 12px;border-radius:18px;}
+ .hero-showcase .hero-logo{width:min(82%,220px);max-height:190px;}
+ .trust{gap:8px 12px;margin-top:20px;font-size:10px;}
+ .section{padding-left:16px;padding-right:16px;margin:48px auto;}
+ .section-head{margin-bottom:26px;}
+ .section-head h2,.section h2{font-size:clamp(26px,7vw,32px);line-height:1.2;letter-spacing:-.3px;}
+ .section-head p{font-size:13px;line-height:1.65;}
+ .story-card{padding:22px 19px;border-radius:18px;}
+ .story-card h3{font-size:24px;line-height:1.2;}
+ .promise{padding:22px 19px;border-radius:18px;}
+ .promise .big{font-size:clamp(34px,9vw,43px);line-height:1.13;}
+ .service-grid{grid-template-columns:minmax(0,1fr);gap:15px;}
+ .service-media{height:185px;}
+ .service-body{padding:18px 18px 20px;}
+ .service h3{font-size:18px;line-height:1.25;}
+ .gallery-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(200px,230px));gap:13px;}
+ .gallery-card:first-child{grid-row:auto;grid-column:auto;}
+ .behind-scenes{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px;border-radius:18px;}
+ .behind-copy{padding:5px 3px;}
+ .behind-copy h3{font-size:24px;line-height:1.2;}
+ .process-video-wrap{width:100%;min-height:190px;aspect-ratio:16/9;}
+ .process-video-wrap.is-portrait{width:min(100%,300px);height:min(72svh,540px);min-height:300px;aspect-ratio:9/16;}
+ .video-placeholder{padding:14px;gap:8px;}
+ .video-placeholder strong{font-size:18px;}
+ .restaurant-menu-showcase{margin-top:45px;padding:0 12px;}
+ .menu-showcase-panel{padding:22px 14px;border-radius:19px;}
+ .menu-photo-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+ .menu-photo{width:100%;}
+ .menu-photo-caption{font-size:10px;}
+ .menu-order-cta h3{font-size:25px;line-height:1.2;}
+ .feature-band{padding:22px 18px;border-radius:18px;}
+ .feature-band h2{font-size:26px;line-height:1.2;}
+ .feature-points{gap:8px;}
+ .feature-points span{font-size:10px;padding:7px 9px;}
+ .contact-grid{grid-template-columns:minmax(0,1fr);}
+ .contact-card{padding:20px 18px;}
+ .footer{padding:30px 18px 92px;}
+ .footer-inner{align-items:flex-start;gap:18px;}
+ .footer-links{gap:12px;font-size:11px;}
+ .sticky-order{left:10px;right:10px;bottom:10px;}
+ .sticky-order a{font-size:13px;padding:13px 12px;}
+}
+@media(max-width:360px){
+ .nav{padding-left:10px;padding-right:10px;gap:6px}
+ .brand{gap:6px}
+ .brand-logo{width:36px;height:36px;flex-basis:36px}
+ .brand b{font-size:12px}
+ .brand small{font-size:6.5px;letter-spacing:.55px}
+ .nav-cta{max-width:39%;font-size:9px;padding:8px 8px}
+ .hero{padding-left:15px;padding-right:15px}
+ .hero h1{font-size:31px}
+ .section{padding-left:13px;padding-right:13px}
+ .restaurant-menu-showcase{padding-left:9px;padding-right:9px}
+}
+
+
+
+/* Mobile layout correction: keep gallery cards in their own grid rows. */
+@media(max-width:850px){
+  .hero{width:calc(100% - 24px);margin-left:auto;margin-right:auto;}
+  .gallery-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:none;
+    grid-auto-rows:minmax(260px,auto);
+    align-items:stretch;
+  }
+  .gallery-card{min-width:0;min-height:260px;height:auto;}
+  .gallery-card:first-child{grid-row:auto;grid-column:1 / -1;}
+}
+@media(max-width:520px){
+  .hero{width:calc(100% - 20px);}
+  .gallery-grid{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    grid-auto-rows:minmax(260px,auto);
+    gap:13px;
+  }
+  .gallery-card:first-child{grid-row:auto;grid-column:auto;}
+  .gallery-card{min-height:260px;height:auto;}
 }
 
 </style>
@@ -142,7 +268,15 @@
   </div>
   <div class="behind-scenes">
     <div class="behind-copy"><div class="kicker">WATCH OUR PROCESS</div><h3>A closer look at our food service.</h3><p>Add a short video showing food preparation, packing or how an order is readied for delivery. The video player will appear automatically when the file is added to the folder.</p></div>
-    <div class="process-video-wrap"><video id="restaurant-process-video" class="process-video" controls playsinline preload="metadata" hidden></video><div id="restaurant-video-placeholder" class="video-placeholder"><small class="hero-showcase-caption">Restaurant video</small><strong>Food preparation & packing</strong><p>Place your restaurant video in the folder below to show it here.</p><code>video/restaurant-process.mp4</code></div></div>
+    <div class="process-media-stack">
+      <div class="process-video-wrap is-portrait">
+        <video id="restaurant-process-video" class="process-video" controls playsinline preload="metadata" poster="assets/intro-media/video/restaurant-process-poster.jpg" src="assets/intro-media/video/restaurant-process.mp4">
+          <source src="assets/intro-media/video/restaurant-process.mp4" type="video/mp4">
+          Your browser does not support HTML5 video. <a href="assets/intro-media/video/restaurant-process.mp4">Open the video file</a>.
+        </video>
+        <div id="restaurant-video-placeholder" class="video-placeholder" hidden><small class="hero-showcase-caption">Restaurant video</small><strong>Video could not be loaded</strong><p>The local video file did not load. Please check that the video file is included at the exact path shown.</p><code>assets/intro-media/video/restaurant-process.mp4</code></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -177,55 +311,26 @@
 (function(){
   var video=document.getElementById('restaurant-process-video');
   var placeholder=document.getElementById('restaurant-video-placeholder');
-  if(!video||!placeholder)return;
-
-  // Start with the documented folder, then check common alternate upload locations.
-  // This avoids relying on a separate fetch(HEAD), which can fail even when media can play.
-  var sources=[
-    'assets/intro-media/video/restaurant-process.mp4',
-    'assets/intro-media/restaurant-process.mp4',
-    'assets/intro-media/gallery/restaurant-process.mp4',
-    'video/restaurant-process.mp4',
-    'restaurant-process.mp4'
-  ];
-  var sourceIndex=0;
-  var finished=false;
-  var message=placeholder.querySelector('p');
-  var pathLabel=placeholder.querySelector('code');
-
-  function showVideo(){
-    if(finished)return;
-    finished=true;
-    video.hidden=false;
-    placeholder.hidden=true;
-  }
-  function tryNextSource(){
-    if(finished)return;
-    if(sourceIndex>=sources.length){
-      video.hidden=true;
-      placeholder.hidden=false;
-      if(message)message.textContent='Video file not found. Upload the MP4 to assets/intro-media/video/ and keep the filename exactly restaurant-process.mp4. Check that the video file is included in the Netlify deployment.';
-      if(pathLabel)pathLabel.textContent='assets/intro-media/video/restaurant-process.mp4';
-      return;
-    }
-    video.hidden=true;
-    placeholder.hidden=false;
-    video.removeAttribute('src');
-    video.src=sources[sourceIndex++];
-    video.load();
-  }
+  if(!video)return;
+  var wrap=video.closest('.process-video-wrap');
   video.addEventListener('loadedmetadata',function(){
-    var wrap=video.closest('.process-video-wrap');
-    if(wrap && video.videoWidth && video.videoHeight){
-      var isPortrait=video.videoHeight>video.videoWidth;
-      wrap.classList.toggle('is-portrait',isPortrait);
-      wrap.classList.toggle('is-landscape',!isPortrait);
-    }
-    showVideo();
+    if(!wrap)return;
+    var portrait=video.videoHeight>video.videoWidth;
+    wrap.classList.toggle('is-portrait',portrait);
+    wrap.classList.toggle('is-landscape',!portrait);
+    if(placeholder)placeholder.hidden=true;
   });
-  video.addEventListener('loadeddata',showVideo);
-  video.addEventListener('error',tryNextSource);
-  tryNextSource();
+  video.addEventListener('canplay',function(){if(placeholder)placeholder.hidden=true;});
+  video.addEventListener('error',function(){
+    if(placeholder){
+      placeholder.hidden=false;
+      var p=placeholder.querySelector('p');
+      if(p)p.textContent='The local MP4 could not be loaded from this deployment. Check that the video file is included at the exact path shown.';
+    }
+  });
+  // Explicitly load the same relative path that is present in this ZIP.
+  video.src='assets/intro-media/video/restaurant-process.mp4';
+  video.load();
 })();
 </script>
 </body></html>
