@@ -1,0 +1,7 @@
+Chambal Masala Restaurant 2 — MENU MEDIA
+
+Add your own real restaurant media here using these exact filenames:
+- printed-menu-01.jpg: Clear photo of the actual printed restaurant menu, page 1
+- printed-menu-02.jpg: Clear photo of the actual printed restaurant menu, page 2
+
+Recommended: JPG or WEBP, landscape photos, clear and well-lit. Do not use unrelated stock images.

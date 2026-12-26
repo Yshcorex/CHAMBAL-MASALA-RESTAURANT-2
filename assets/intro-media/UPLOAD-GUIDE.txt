@@ -1,0 +1,36 @@
+CHAMBAL MASALA RESTAURANT 2 — INTRODUCTION PAGE MEDIA GUIDE
+
+Only add the photos/video you want to show. The page already contains clean upload slots and will show a tasteful placeholder until a file is added.
+
+1) SERVICES — replace the emoji cards with real service pictures
+   assets/intro-media/services/railway.jpg
+   assets/intro-media/services/airport.jpg
+   assets/intro-media/services/local-delivery.jpg
+   assets/intro-media/services/bulk-orders.jpg
+   assets/intro-media/services/veg-jain-food.jpg
+   assets/intro-media/services/order-assistance.jpg
+
+2) GALLERY — add 2–3 real behind-the-scenes pictures
+   assets/intro-media/gallery/food-preparation-01.jpg
+   assets/intro-media/gallery/hygienic-packing-02.jpg
+   assets/intro-media/gallery/order-dispatch-03.jpg
+
+3) VIDEO — add one short MP4 video
+   assets/intro-media/video/restaurant-process.mp4
+
+4) REAL RESTAURANT MENU — already added from the supplied 4-page PDF
+   assets/intro-media/menu/printed-menu-01.webp
+   assets/intro-media/menu/printed-menu-02.webp
+   assets/intro-media/menu/printed-menu-03.webp
+   assets/intro-media/menu/printed-menu-04.webp
+   Each printed menu page can be clicked to open the full-size image.
+
+IMPORTANT:
+- Keep the filenames exactly as written, or the website will continue to show its placeholder.
+- Use real restaurant/service/food/menu photos supplied by the client.
+- For a video, MP4 (H.264) in 16:9 is recommended. Keep it compressed for mobile visitors.
+- The preferred video path is assets/intro-media/video/restaurant-process.mp4.
+- The page also checks a few common alternate locations if the video was uploaded elsewhere.
+- Confirm that the MP4 file is included in the deployed website files (not only saved on your computer).
+- The “Order Your Food Online Now” button opens the existing menu.html ordering website.
+- Existing menu, checkout, admin panel, Netlify functions, order tracking and payment files have not been changed.

@@ -1,0 +1,8 @@
+Chambal Masala Restaurant 2 — GALLERY MEDIA
+
+Add your own real restaurant media here using these exact filenames:
+- food-preparation-01.jpg: Photo 1: actual food preparation
+- hygienic-packing-02.jpg: Photo 2: actual packed meal / hygienic packing
+- order-dispatch-03.jpg: Photo 3: order dispatch / ready-to-deliver package
+
+Recommended: JPG or WEBP, landscape photos, clear and well-lit. Do not use unrelated stock images.

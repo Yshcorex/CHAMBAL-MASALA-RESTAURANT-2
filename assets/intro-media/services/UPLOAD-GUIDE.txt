@@ -1,0 +1,11 @@
+Chambal Masala Restaurant 2 — SERVICES MEDIA
+
+Add your own real restaurant media here using these exact filenames:
+- railway.jpg: Railway food service photo
+- airport.jpg: Airport food service photo
+- local-delivery.jpg: Gwalior local delivery photo
+- bulk-orders.jpg: Group/bulk order photo
+- veg-jain-food.jpg: Pure vegetarian/Jain food photo
+- order-assistance.jpg: Order assistance photo
+
+Recommended: JPG or WEBP, landscape photos, clear and well-lit. Do not use unrelated stock images.

@@ -1,0 +1,6 @@
+Chambal Masala Restaurant 2 — VIDEO MEDIA
+
+Add your own real restaurant media here using these exact filenames:
+- restaurant-process.mp4: Short MP4 video showing restaurant, food preparation or packing
+
+Recommended: MP4 (H.264), landscape 16:9, 720p or 1080p, reasonably compressed for mobile data.
